@@ -210,7 +210,7 @@ $('auditDetails').innerHTML=checks.detail.map(c=>`<div style="display:flex;justi
 $('undoBtn').disabled=!history.length;
 }
 function taskHTML(item){const name=esc(item.subject||'기타');const title=item.type==='lecture'?`${name}`:item.type==='review'?name:esc(item.note||'메모');const sub=item.type==='lecture'?`<div class="t-range">${esc(lectureName(item))}</div>`:item.type==='review'?`<div class="t-range">${esc(item.note||'과제 + 개념테스트')}</div>`:'';const grp=['A','B','C'].includes(item.group)?'group-'+item.group:'';
-const shortNames={'이산수학':'이산','선형대수학':'선형','해석학':'해석','정수론':'정수','미분적분학':'미적','현대대수학':'현대','확률과 통계':'확통','위상수학':'위상','복소해석학':'복소','미분기하학':'미기'};
+const shortNames={'이산수학':'이산','선형대수학':'선대','해석학':'해석','정수론':'정수','미분적분학':'미적','현대대수학':'대수','확률과 통계':'확통','위상수학':'위상','복소해석학':'복소','미분기하학':'미기'};
 const miniSubject=esc(shortNames[item.subject]||item.subject||'일정');
 const mini=item.type==='lecture'?`${miniSubject}<span class="mobile-range">${esc(item.start===item.end?String(item.start):item.start+'~'+item.end)}강</span>`:item.type==='review'?'과제<br>TEST':'메모';
 return `<div class="task ${grp} ${esc(item.type)} ${item.done?'is-done':''}" draggable="true" tabindex="0" role="button" aria-label="${esc(item.date+' '+item.subject+' '+(item.type==='lecture'?lectureName(item):item.note))}" data-task="${esc(item.id)}" title="드래그해서 날짜 이동 · 클릭해서 편집"><span class="handle" title="드래그 손잡이">≡</span><span class="mobile-mini" aria-hidden="true">${mini}</span><span class="t-main"><div class="t-title">${title}</div>${sub}</span></div>`}
