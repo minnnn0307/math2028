@@ -26,6 +26,67 @@
 .cloudlogin{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.cloudlogin input{width:190px;max-width:42vw;padding:8px;border:1px solid #cad6e6;border-radius:8px;background:white}
 @media(max-width:600px){.cloudbar{margin:8px 10px 0}.cloudlogin input{width:calc(50% - 5px);max-width:none}.cloudcopy{width:100%}.cloudlogin{width:100%}.cloudlogin button{width:100%}}
 @media print{.cloudbar{display:none!important}}
+
+/* MOBILE MONTH GRID: render all 7 weekdays inside the viewport */
+.mobile-mini{display:none}
+@media screen and (max-width:700px){
+  html,body{max-width:100%;overflow-x:hidden}
+  .app{padding:8px 8px 28px;max-width:100%}
+  .cloudbar{margin:7px 8px 0;padding:8px 9px;gap:6px;border-radius:9px}
+  .cloudcopy{gap:6px;font-size:10px;line-height:1.2}
+  .cloudcopy strong{font-size:11px}
+  .cloudlogin{gap:5px;width:100%}
+  .cloudlogin input{width:0;min-width:0;max-width:none;flex:1;padding:7px 5px;font-size:11px;min-height:32px}
+  .cloudlogin .btn{width:auto;min-width:50px;padding:6px 9px;min-height:32px;font-size:11px}
+  .top{gap:3px;margin:5px 0 6px}
+  .top h1{font-size:19px;letter-spacing:-.55px;margin:0}
+  .eyebrow{display:none}.subtitle{font-size:10px;line-height:1.3;margin:1px 0 0}
+  .top-actions{padding:3px 0 2px;display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;gap:5px;justify-content:flex-start;scrollbar-width:thin}
+  .top-actions .btn{font-size:10px;padding:6px 8px;min-height:30px}
+  .stat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+  .stat{padding:7px 3px;border-radius:8px;text-align:center;min-width:0}
+  .stat .k{font-size:9px;letter-spacing:-.2px;white-space:nowrap}
+  .stat .v{font-size:13px;letter-spacing:-.35px;margin:1px 0 0;white-space:nowrap}
+  .stat .sub{display:none}
+  .workspace{display:flex;flex-direction:column;gap:10px}
+  .board{width:100%;border-radius:10px}
+  .board-bar{padding:9px 8px 7px;gap:4px}
+  .month-nav{width:100%;gap:4px;justify-content:space-between}
+  .month-nav h2{min-width:0;flex:1;font-size:17px;white-space:nowrap}
+  .month-nav .iconbtn{width:30px;height:30px;font-size:20px;flex:0 0 auto}
+  .month-nav .btn{font-size:10px;min-height:29px;padding:4px 7px}
+  .board-hint{font-size:0;width:100%;text-align:center;line-height:1}
+  .board-hint::after{content:'날짜나 일정을 누르면 아래에서 상세 내용을 편집할 수 있습니다';font-size:10px;color:#64748b;line-height:1.4}
+  .calendar-scroll{width:100%;overflow-x:hidden;overflow-y:visible}
+  .cal{width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(72px,auto)}
+  .weekname{font-size:10px;padding:6px 0;border-right:1px solid #e6eaf0}
+  .date-cell{width:auto;min-width:0;min-height:72px;padding:4px 2px 5px;gap:2px;overflow:hidden}
+  .date-cell.outside{min-height:72px}
+  .day-head{justify-content:center;gap:0;min-height:16px;flex-wrap:nowrap}
+  .day-no{font-size:11px;line-height:1.2;font-weight:800}
+  .holiday-name,.minibadge{display:none}
+  .date-cell.holiday .day-no::after{content:'·';color:#b43743;font-size:12px}
+  .tasks{gap:3px}
+  .task{min-height:0!important;padding:3px 0 2px;border-radius:4px;display:block;text-align:center;width:100%;border-width:1px;touch-action:manipulation}
+  .task .handle,.task .t-main{display:none}
+  .task .mobile-mini{display:block;font-size:9px;line-height:1.3;word-break:keep-all;font-weight:800;letter-spacing:-.2px}
+  .task .mobile-mini .mobile-range{display:block;font-size:9px;font-weight:600;white-space:nowrap}
+  .task.review .mobile-mini{font-size:8px;line-height:1.23}
+  .task.is-done .mobile-mini{opacity:.65;text-decoration:line-through}
+  .board-footer{gap:2px;align-items:center;padding:7px 8px;font-size:10px;flex-wrap:wrap}
+  .group-key{gap:6px}.dot{height:7px;width:7px}
+  .sidebar{width:100%;display:flex;flex-direction:column;gap:10px}
+  .panel{padding:13px 14px}
+}
+@media screen and (max-width:355px){
+  .date-cell,.date-cell.outside{min-height:73px}
+  .cal{grid-auto-rows:minmax(73px,auto)}
+  .task .mobile-mini{font-size:8px}
+  .task .mobile-mini .mobile-range{font-size:8px}
+  .task.review .mobile-mini{font-size:7px}
+  .board-footer{font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -149,7 +210,10 @@ $('auditDetails').innerHTML=checks.detail.map(c=>`<div style="display:flex;justi
 $('undoBtn').disabled=!history.length;
 }
 function taskHTML(item){const name=esc(item.subject||'기타');const title=item.type==='lecture'?`${name}`:item.type==='review'?name:esc(item.note||'메모');const sub=item.type==='lecture'?`<div class="t-range">${esc(lectureName(item))}</div>`:item.type==='review'?`<div class="t-range">${esc(item.note||'과제 + 개념테스트')}</div>`:'';const grp=['A','B','C'].includes(item.group)?'group-'+item.group:'';
-return `<div class="task ${grp} ${esc(item.type)} ${item.done?'is-done':''}" draggable="true" tabindex="0" role="button" aria-label="${esc(item.date+' '+item.subject+' '+(item.type==='lecture'?lectureName(item):item.note))}" data-task="${esc(item.id)}" title="드래그해서 날짜 이동 · 클릭해서 편집"><span class="handle" title="드래그 손잡이">≡</span><span class="t-main"><div class="t-title">${title}</div>${sub}</span></div>`}
+const shortNames={'이산수학':'이산','선형대수학':'선형','해석학':'해석','정수론':'정수','미분적분학':'미적','현대대수학':'현대','확률과 통계':'확통','위상수학':'위상','복소해석학':'복소','미분기하학':'미기'};
+const miniSubject=esc(shortNames[item.subject]||item.subject||'일정');
+const mini=item.type==='lecture'?`${miniSubject}<span class="mobile-range">${esc(item.start===item.end?String(item.start):item.start+'~'+item.end)}강</span>`:item.type==='review'?'과제<br>TEST':'메모';
+return `<div class="task ${grp} ${esc(item.type)} ${item.done?'is-done':''}" draggable="true" tabindex="0" role="button" aria-label="${esc(item.date+' '+item.subject+' '+(item.type==='lecture'?lectureName(item):item.note))}" data-task="${esc(item.id)}" title="드래그해서 날짜 이동 · 클릭해서 편집"><span class="handle" title="드래그 손잡이">≡</span><span class="mobile-mini" aria-hidden="true">${mini}</span><span class="t-main"><div class="t-title">${title}</div>${sub}</span></div>`}
 function renderCalendar(){const [yy,mm]=currentMonth.split('-').map(Number);$('monthLabel').textContent=`${yy}년 ${mm}월`;const first=new Date(Date.UTC(yy,mm-1,1));const start=first.getUTCDay();const total=new Date(Date.UTC(yy,mm,0)).getUTCDate();let html='';DOW.forEach((name,idx)=>html+=`<div class="weekname ${idx===0?'sun':idx===6?'sat':''}">${name}</div>`);
 const cells=Math.ceil((start+total)/7)*7;
 for(let n=0;n<cells;n++){let day=n-start+1;if(day<1||day>total){html+='<div class="date-cell outside" aria-hidden="true"></div>';continue}let date=`${yy}-${pad(mm)}-${pad(day)}`;let dayOfWeek=dUTC(date).getUTCDay();let events=currentItems(date);let holidayName=holiday(date);let off=isOff(date);let allowed=isAllowed(date);let info=holidayName?`<span class="holiday-name" title="${esc(holidayName)}">${esc(holidayName)}</span>`:'';
