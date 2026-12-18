@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>전공수학 3일 학습 달력 · Firebase 동기화</title>
+<style>
+:root{--bg:#f5f7fa;--paper:#fff;--ink:#171d2a;--muted:#667085;--line:#e2e7ef;--focus:#244f92;--blue:#225ec1;--red:#b43743;--a:#e8f3f0;--b:#f1ecfa;--c:#fff2e6;--shadow:0 10px 30px rgba(21,40,69,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.47}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.4}a{color:var(--focus)}
+.app{max-width:1710px;margin:0 auto;padding:26px 24px 44px}.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}.eyebrow{font-size:12px;color:#64748b;font-weight:700;letter-spacing:.06em}.top h1{font-size:28px;letter-spacing:-1.1px;margin:3px 0 5px;font-weight:800}.subtitle{color:var(--muted);font-size:13px}.top-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:12px}.btn{border:1px solid #ccd5e0;border-radius:9px;background:white;color:#243047;padding:9px 12px;font-weight:650;min-height:37px;white-space:nowrap}.btn:hover{background:#f4f7fc}.btn.primary{background:#204b86;color:white;border-color:#204b86}.btn.primary:hover{background:#173c71}.btn.soft{background:#f1f5fa}.btn.danger{border-color:#f2cdd0;color:#af3442;background:#fff9f9}.btn:focus-visible, .date-cell:focus-visible, .task:focus-visible{outline:3px solid #80abec;outline-offset:2px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 18px}.stat .k{font-size:12px;color:var(--muted)}.stat .v{font-size:22px;font-weight:800;letter-spacing:-.8px;margin-top:2px}.stat .sub{font-size:11px;color:#798598;margin-top:3px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:17px;align-items:start}.board{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}.board-bar{padding:16px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.month-nav{display:flex;align-items:center;gap:7px}.month-nav h2{min-width:178px;text-align:center;font-size:20px;margin:0;font-weight:800;letter-spacing:-.4px}.iconbtn{border:1px solid var(--line);background:white;border-radius:8px;width:34px;height:34px;font-size:22px;line-height:1}.board-hint{font-size:12px;color:var(--muted)}.calendar-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.cal{min-width:865px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line)}.weekname{text-align:center;padding:12px 5px;background:#f2f5f9;font-weight:800;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.weekname:last-of-type{border-right:0}.sun,.sunday .day-no{color:#b42936!important}.sat,.saturday .day-no{color:#1e5da9!important}.date-cell{position:relative;min-height:151px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 7px 8px;background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0;transition:background .12s}.date-cell:nth-child(7n){border-right:0}.date-cell.outside{background:#f7f9fc}.date-cell.holiday:not(.outside){background:#fff8f8}.date-cell.customoff:not(.outside){background:#f2f4f8}.date-cell.selected{box-shadow:inset 0 0 0 2px #3269b5;z-index:1}.date-cell.over{box-shadow:inset 0 0 0 3px #467ad1;background:#eaf2ff!important;z-index:2}.day-head{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:19px}.day-no{font-weight:800;font-size:13px}.holiday-name{font-size:9px;color:#b23b47;max-width:125px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.minibadge{font-size:9px;border-radius:5px;padding:1px 4px;background:#eef3fb;color:#2e61a1}.minibadge.off{background:#e6e9ef;color:#536175}.tasks{display:flex;flex-direction:column;gap:4px}.task{border-radius:7px;border:1px solid #dce5ed;background:#f8fafc;min-height:39px;padding:6px 5px 5px;cursor:grab;display:flex;gap:5px;align-items:flex-start;text-align:left;color:#1c2d42;user-select:none}.task:active{cursor:grabbing}.task.is-done{opacity:.63}.task.group-A{background:var(--a);border-color:#cde0d9}.task.group-B{background:var(--b);border-color:#ded1ef}.task.group-C{background:var(--c);border-color:#f3dfc8}.task.review{min-height:44px;background:#f4f6f9;border:1px dashed #b6c3d2}.task.review .t-title{font-size:11px;color:#253b54}.task .handle{font-size:14px;line-height:15px;color:#8190a1;cursor:grab;touch-action:none;flex:0 0 10px;padding:0 1px}.task .t-main{min-width:0;flex:1}.t-title{font-size:11px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.t-range{font-size:11px;color:#475569}.task.is-done .t-title{text-decoration:line-through}.board-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 17px;color:#627085;font-size:12px}.group-key{display:flex;flex-wrap:wrap;gap:9px}.group-key span{display:flex;align-items:center;gap:5px}.dot{width:9px;height:9px;display:inline-block;border-radius:2px}.dot.a{background:#8ab5a7}.dot.b{background:#b5a2d9}.dot.c{background:#edb880}
+.sidebar{display:flex;flex-direction:column;gap:13px}.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow)}.panel h3{font-size:16px;margin:0 0 8px}.panel p{color:var(--muted);font-size:12px;margin:4px 0 10px}.selected-date{font-size:20px;font-weight:800;margin-bottom:5px}.panel .stack{display:grid;gap:8px}.action-row{display:flex;flex-direction:column;gap:7px}.smallnote{font-size:11px;color:#748095;line-height:1.5}.side-tasks{display:flex;flex-direction:column;gap:7px;margin:12px 0}.side-item{border:1px solid var(--line);border-radius:8px;padding:9px}.side-item strong{font-size:12px}.side-item .micro{font-size:11px;color:#718096}.side-controls{display:flex;gap:5px;margin-top:7px}.mini{padding:4px 9px;border-radius:6px;font-size:11px;background:#f5f7fa;border:1px solid #dce3ea}.checkrow{display:flex;align-items:center;gap:7px;font-size:12px;color:#445268;padding:4px 0}.checkrow input{width:16px;height:16px;accent-color:var(--focus)}.panel label.field{display:block;color:#41516b;font-size:12px;font-weight:750;margin:10px 0 4px}.field-input{width:100%;border-radius:7px;border:1px solid #d4dde7;padding:8px;background:#fff;min-height:35px;color:#182338}.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.editor-actions{display:flex;gap:7px;margin-top:14px}.audit-list{font-size:12px;color:#526076;white-space:pre-line}.ok{color:#117451;font-weight:750}.warn{color:#b3561b;font-weight:750}.bad{color:#b32e3b;font-weight:750}.hidden{display:none!important}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263449;color:white;border-radius:10px;padding:11px 17px;box-shadow:0 7px 25px #0003;font-size:13px;z-index:100;pointer-events:none;opacity:0;transition:opacity .18s}.toast.show{opacity:1}.ghost{position:fixed;z-index:900;pointer-events:none;opacity:.9;max-width:185px;transform:translate(-20px,-18px);box-shadow:0 10px 30px #0003}.footer-source{font-size:11px;color:#8190a1;margin-top:13px}.footer-source a{color:#627d9f}.print-only{display:none}
+@media(max-width:1120px){.workspace{grid-template-columns:minmax(0,1fr) 285px}.app{padding:17px 12px}.stat{padding:12px}}
+@media(max-width:875px){.workspace{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{flex-wrap:wrap}.top-actions{justify-content:flex-start}.panel{padding:13px}}
+@media(max-width:600px){.top h1{font-size:23px}.sidebar{grid-template-columns:1fr}.board-bar{padding:12px}.board-hint{width:100%}.stat .v{font-size:19px}.btn{font-size:12px;padding:8px 10px}}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  html,body{margin:0;background:#fff!important;color:#000}.app,.toast,.ghost{display:none!important}.print-only{display:block!important}.print-month{break-after:page;page-break-after:always}.print-month:last-child{break-after:auto;page-break-after:auto}.print-title{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:21px;margin-bottom:10px}.print-total{font-size:11px;font-weight:600}.print-grid{display:grid;grid-template-columns:repeat(7,1fr);border-left:1px solid #ccc;border-top:1px solid #ccc}.print-hd{height:23px;background:#eff2f5;font-size:12px;font-weight:800;text-align:center;padding:4px;border-right:1px solid #ccc;border-bottom:1px solid #ccc}.print-hd:first-child{color:#b43743}.print-hd:last-child{color:#205bba}.print-day{height:25.5mm;padding:4px 5px;border-right:1px solid #ccc;border-bottom:1px solid #ccc;overflow:hidden;font-size:9px}.print-day.blank{background:#f6f7f9}.print-day.holiday{background:#fff5f5}.print-num{font-weight:800;font-size:10px;margin-bottom:4px}.print-num.sun{color:#b43743}.print-num.sat{color:#205bba}.print-event{line-height:1.4;font-size:9px;break-inside:avoid}.print-footer{display:flex;justify-content:space-between;margin-top:8px;font-weight:700;font-size:11px}
+}
+
+[hidden]{display:none!important}
+.cloudbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1710px;margin:14px auto 0;padding:12px 16px;border:1px solid #d7e1ee;border-radius:12px;background:#edf4ff;color:#243851}
+.cloudcopy{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px}.cloudcopy strong{font-size:13px}.cloudcopy span{color:#365677}
+.cloudlogin{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.cloudlogin input{width:190px;max-width:42vw;padding:8px;border:1px solid #cad6e6;border-radius:8px;background:white}
+@media(max-width:600px){.cloudbar{margin:8px 10px 0}.cloudlogin input{width:calc(50% - 5px);max-width:none}.cloudcopy{width:100%}.cloudlogin{width:100%}.cloudlogin button{width:100%}}
+@media print{.cloudbar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="cloudbar" id="cloudBar" aria-label="클라우드 동기화">
+  <div class="cloudcopy"><strong>학습계획 클라우드</strong><span id="cloudStatus" role="status">설정 확인 중</span></div>
+  <form id="cloudLoginForm" autocomplete="on" class="cloudlogin">
+    <input id="cloudEmail" type="email" autocomplete="username" placeholder="Firebase 로그인 이메일" required aria-label="로그인 이메일">
+    <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required aria-label="로그인 비밀번호">
+    <button class="btn primary" type="submit">로그인</button>
+  </form>
+  <button class="btn" type="button" id="cloudLogout" hidden>로그아웃</button>
+</div>
+<div class="app">
+<header class="top">
+ <div><div class="eyebrow">2027 전공수학 · 3일 학습 주기</div><h1>전공수학 3일 학습 계획표</h1><div class="subtitle">12월 18일까지 기록 유지 · 선형대수학 우선 완강 · 3강 → 2강 → 과제·개념테스트</div></div>
+ <div class="top-actions">
+ <button class="btn" id="undoBtn" title="마지막 변경 취소">↶ 되돌리기</button>
+ <button class="btn" id="exportBtn">백업 저장 (.json)</button>
+ <button class="btn" id="importBtn">백업 불러오기</button>
+ <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+ <button class="btn" id="printBtn">인쇄 / PDF</button>
+ </div>
+</header>
+<section class="stat-grid">
+ <div class="stat"><div class="k">전체 강의</div><div class="v" id="totalLecture">223강</div><div class="sub">기존 완료분 포함</div></div>
+ <div class="stat"><div class="k">현재 계획 강의</div><div class="v" id="plannedLecture">206강</div><div class="sub" id="completionCaption">기존 완료 17강</div></div>
+ <div class="stat"><div class="k">예상 마지막 일정</div><div class="v" id="finishDate">5월 27일</div><div class="sub" id="finishCaption">2027년</div></div>
+ <div class="stat"><div class="k">강의 번호 검토</div><div class="v" id="auditStat">정상</div><div class="sub" id="auditCaption">중복·누락 없음</div></div>
+</section>
+<div class="workspace">
+ <section class="board">
+  <div class="board-bar">
+   <div class="month-nav"><button class="iconbtn" id="prevMonth" aria-label="이전 달">‹</button><h2 id="monthLabel">2026년 12월</h2><button class="iconbtn" id="nextMonth" aria-label="다음 달">›</button><button class="btn soft" id="todayBtn">오늘</button></div>
+   <div class="board-hint">일정을 <b>≡ 손잡이</b>로 드래그하거나, 날짜를 선택해 수정하세요. (3강 → 2강 → 과제·개념테스트)</div>
+  </div>
+  <div class="calendar-scroll"><div class="cal" id="calendar"></div></div>
+  <div class="board-footer"><div class="group-key"><span><i class="dot a"></i> A그룹</span><span><i class="dot b"></i> B그룹</span><span><i class="dot c"></i> C그룹</span></div><div id="monthCount"></div></div>
+ </section>
+ <aside class="sidebar">
+  <section class="panel">
+   <h3>날짜별 편집</h3>
+   <div class="selected-date" id="selectedLabel">2026년 12월 19일</div>
+   <div class="smallnote" id="selectedMeta"></div>
+   <div class="side-tasks" id="selectedTasks"></div>
+   <button class="btn primary" id="newTaskBtn" style="width:100%">+ 이 날짜에 일정 추가</button>
+   <div class="action-row" style="margin-top:12px">
+    <button class="btn soft" id="shiftFromBtn">선택 날짜부터 +1학습일</button>
+    <button class="btn" id="shiftAllBtn">전체 일정 +1학습일</button>
+    <button class="btn" id="toggleOffBtn">이 날 개인 휴무 지정</button>
+    <button class="btn" id="toggleAllowedBtn">이 휴일에도 수강 허용</button>
+   </div>
+   <p class="smallnote" style="margin-bottom:0;margin-top:12px">미루기는 <b>일요일·공휴일·직접 지정한 휴무일</b>을 건너뛰고, <b>완료 표시한 일정은 유지</b>합니다. 수동 드래그는 휴일에도 배치할 수 있습니다.</p>
+  </section>
+  <section class="panel">
+   <h3>자동 이동 기준</h3>
+   <label class="checkrow"><input type="checkbox" id="skipSunday" checked> 일요일 건너뛰기</label>
+   <label class="checkrow"><input type="checkbox" id="skipHoliday" checked> 공휴일·대체공휴일 건너뛰기</label>
+   <p class="smallnote" style="margin:8px 0 0">공휴일에도 공부하려면 선택 날짜에서 ‘이 휴일에도 수강 허용’을 누르거나, 공휴일 건너뛰기를 해제하세요.</p>
+  </section>
+  <section class="panel hidden" id="editorPanel">
+   <h3 id="editorTitle">일정 편집</h3>
+   <label class="field" for="editDate">날짜</label><input class="field-input" type="date" id="editDate">
+   <label class="field" for="editType">유형</label><select class="field-input" id="editType"><option value="lecture">강의</option><option value="review">과제·개념테스트 / 확인</option><option value="memo">메모</option></select>
+   <label class="field" for="editSubject">과목</label><select class="field-input" id="editSubject"></select>
+   <div class="input-grid" id="rangeBox"><div><label class="field" for="editStart">시작 강</label><input class="field-input" type="number" min="1" max="999" id="editStart"></div><div><label class="field" for="editEnd">끝 강</label><input class="field-input" type="number" min="1" max="999" id="editEnd"></div></div>
+   <label class="field" for="editNote">메모 / 과제 내용</label><input class="field-input" type="text" id="editNote" placeholder="예: 과제 + 개념테스트">
+   <label class="checkrow" style="margin-top:9px"><input type="checkbox" id="editDone"> 완료함</label>
+   <div class="editor-actions"><button class="btn primary" id="saveEdit">저장</button><button class="btn" id="cancelEdit">취소</button></div>
+  </section>
+  <section class="panel">
+   <h3>강의 번호 확인</h3>
+   <div class="audit-list" id="auditDetails"></div>
+   <div class="smallnote" style="margin-top:9px">강의 범위를 직접 고쳤을 때 중복·누락도 자동 검사합니다. 과목별 순서를 변경하면 순서 경고가 표시될 수 있습니다.</div>
+   <button class="btn danger" style="margin-top:12px;width:100%" id="resetBtn">원본 일정으로 되돌리기</button>
+  </section>
+ </aside>
+</div>
+<footer class="footer-source">기본 공휴일: <a href="https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=431" target="_blank" rel="noreferrer">우주항공청 2027년 월력요항</a> 기준 · 공휴일 및 개인 휴식일 적용 · 수정 내역은 사용 중인 브라우저에 저장되며 다른 기기와 자동 동기화되지 않습니다.</footer>
+</div>
+<div class="print-only" id="printPages"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const DEFAULT_ITEMS = [{"id":"lecture-000","date":"2026-12-15","type":"lecture","subject":"이산수학","group":"A","start":15,"end":15,"note":"","done":false},{"id":"assessment-001","date":"2026-12-15","type":"review","subject":"이산수학","group":"A","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"optional-002","date":"2026-12-15","type":"review","subject":"이산수학","group":"A","start":null,"end":null,"note":"기존 1~10강 · 과제 + 개념테스트 확인(선택)","done":false},{"id":"lecture-003","date":"2026-12-18","type":"lecture","subject":"선형대수학","group":"A","start":4,"end":5,"note":"","done":false},{"id":"assessment-004","date":"2026-12-19","type":"review","subject":"선형대수학","group":"A","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-014","date":"2026-12-21","type":"lecture","subject":"선형대수학","group":"A","start":6,"end":8,"note":"","done":false},{"id":"lecture-015","date":"2026-12-22","type":"lecture","subject":"선형대수학","group":"A","start":9,"end":10,"note":"","done":false},{"id":"assessment-016","date":"2026-12-23","type":"review","subject":"선형대수학","group":"A","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-026","date":"2026-12-24","type":"lecture","subject":"선형대수학","group":"A","start":11,"end":13,"note":"","done":false},{"id":"lecture-027","date":"2026-12-26","type":"lecture","subject":"선형대수학","group":"A","start":14,"end":15,"note":"","done":false},{"id":"assessment-028","date":"2026-12-28","type":"review","subject":"선형대수학","group":"A","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-038","date":"2026-12-29","type":"lecture","subject":"선형대수학","group":"A","start":16,"end":18,"note":"","done":false},{"id":"lecture-039","date":"2026-12-30","type":"lecture","subject":"선형대수학","group":"A","start":19,"end":20,"note":"","done":false},{"id":"assessment-040","date":"2026-12-31","type":"review","subject":"선형대수학","group":"A","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-005","date":"2027-01-02","type":"lecture","subject":"해석학","group":"A","start":1,"end":3,"note":"","done":false},{"id":"lecture-006","date":"2027-01-04","type":"lecture","subject":"해석학","group":"A","start":4,"end":5,"note":"","done":false},{"id":"assessment-007","date":"2027-01-05","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-008","date":"2027-01-06","type":"lecture","subject":"정수론","group":"A","start":1,"end":3,"note":"","done":false},{"id":"lecture-009","date":"2027-01-07","type":"lecture","subject":"정수론","group":"A","start":4,"end":5,"note":"","done":false},{"id":"assessment-010","date":"2027-01-08","type":"review","subject":"정수론","group":"A","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-011","date":"2027-01-09","type":"lecture","subject":"미분적분학","group":"A","start":1,"end":2,"note":"","done":false},{"id":"lecture-012","date":"2027-01-11","type":"lecture","subject":"미분적분학","group":"A","start":3,"end":3,"note":"","done":false},{"id":"assessment-013","date":"2027-01-12","type":"review","subject":"미분적분학","group":"A","start":null,"end":null,"note":"1~3강 · 과제 + 개념테스트","done":false},{"id":"lecture-017","date":"2027-01-13","type":"lecture","subject":"해석학","group":"A","start":6,"end":8,"note":"","done":false},{"id":"lecture-018","date":"2027-01-14","type":"lecture","subject":"해석학","group":"A","start":9,"end":10,"note":"","done":false},{"id":"assessment-019","date":"2027-01-15","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-020","date":"2027-01-16","type":"lecture","subject":"정수론","group":"A","start":6,"end":8,"note":"","done":false},{"id":"lecture-021","date":"2027-01-18","type":"lecture","subject":"정수론","group":"A","start":9,"end":10,"note":"","done":false},{"id":"assessment-022","date":"2027-01-19","type":"review","subject":"정수론","group":"A","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-023","date":"2027-01-20","type":"lecture","subject":"미분적분학","group":"A","start":4,"end":6,"note":"","done":false},{"id":"lecture-024","date":"2027-01-21","type":"lecture","subject":"미분적분학","group":"A","start":7,"end":8,"note":"","done":false},{"id":"assessment-025","date":"2027-01-22","type":"review","subject":"미분적분학","group":"A","start":null,"end":null,"note":"4~8강 · 과제 + 개념테스트","done":false},{"id":"lecture-029","date":"2027-01-23","type":"lecture","subject":"해석학","group":"A","start":11,"end":13,"note":"","done":false},{"id":"lecture-030","date":"2027-01-25","type":"lecture","subject":"해석학","group":"A","start":14,"end":15,"note":"","done":false},{"id":"assessment-031","date":"2027-01-26","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-032","date":"2027-01-27","type":"lecture","subject":"정수론","group":"A","start":11,"end":13,"note":"","done":false},{"id":"lecture-033","date":"2027-01-28","type":"lecture","subject":"정수론","group":"A","start":14,"end":15,"note":"","done":false},{"id":"assessment-034","date":"2027-01-29","type":"review","subject":"정수론","group":"A","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-035","date":"2027-01-30","type":"lecture","subject":"미분적분학","group":"A","start":9,"end":10,"note":"","done":false},{"id":"lecture-036","date":"2027-02-01","type":"lecture","subject":"미분적분학","group":"A","start":11,"end":12,"note":"","done":false},{"id":"assessment-037","date":"2027-02-02","type":"review","subject":"미분적분학","group":"A","start":null,"end":null,"note":"9~12강 · 과제 + 개념테스트","done":false},{"id":"lecture-041","date":"2027-02-03","type":"lecture","subject":"해석학","group":"A","start":16,"end":18,"note":"","done":false},{"id":"lecture-042","date":"2027-02-04","type":"lecture","subject":"해석학","group":"A","start":19,"end":20,"note":"","done":false},{"id":"assessment-043","date":"2027-02-05","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-044","date":"2027-02-10","type":"lecture","subject":"해석학","group":"A","start":21,"end":23,"note":"","done":false},{"id":"lecture-045","date":"2027-02-11","type":"lecture","subject":"해석학","group":"A","start":24,"end":25,"note":"","done":false},{"id":"assessment-046","date":"2027-02-12","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"21~25강 · 과제 + 개념테스트","done":false},{"id":"lecture-047","date":"2027-02-13","type":"lecture","subject":"해석학","group":"A","start":26,"end":28,"note":"","done":false},{"id":"lecture-048","date":"2027-02-15","type":"lecture","subject":"해석학","group":"A","start":29,"end":30,"note":"","done":false},{"id":"assessment-049","date":"2027-02-16","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"26~30강 · 과제 + 개념테스트","done":false},{"id":"lecture-050","date":"2027-02-17","type":"lecture","subject":"해석학","group":"A","start":31,"end":33,"note":"","done":false},{"id":"lecture-051","date":"2027-02-18","type":"lecture","subject":"해석학","group":"A","start":34,"end":35,"note":"","done":false},{"id":"assessment-052","date":"2027-02-19","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"31~35강 · 과제 + 개념테스트","done":false},{"id":"lecture-053","date":"2027-02-20","type":"lecture","subject":"해석학","group":"A","start":36,"end":36,"note":"","done":false},{"id":"lecture-054","date":"2027-02-22","type":"lecture","subject":"해석학","group":"A","start":37,"end":37,"note":"","done":false},{"id":"assessment-055","date":"2027-02-23","type":"review","subject":"해석학","group":"A","start":null,"end":null,"note":"36~37강 · 과제 + 개념테스트","done":false},{"id":"lecture-056","date":"2027-02-24","type":"lecture","subject":"현대대수학","group":"B","start":1,"end":3,"note":"","done":false},{"id":"lecture-057","date":"2027-02-25","type":"lecture","subject":"현대대수학","group":"B","start":4,"end":5,"note":"","done":false},{"id":"assessment-058","date":"2027-02-26","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-059","date":"2027-02-27","type":"lecture","subject":"확률과 통계","group":"B","start":1,"end":3,"note":"","done":false},{"id":"lecture-060","date":"2027-03-02","type":"lecture","subject":"확률과 통계","group":"B","start":4,"end":5,"note":"","done":false},{"id":"assessment-061","date":"2027-03-03","type":"review","subject":"확률과 통계","group":"B","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-062","date":"2027-03-04","type":"lecture","subject":"위상수학","group":"B","start":1,"end":3,"note":"","done":false},{"id":"lecture-063","date":"2027-03-05","type":"lecture","subject":"위상수학","group":"B","start":4,"end":5,"note":"","done":false},{"id":"assessment-064","date":"2027-03-06","type":"review","subject":"위상수학","group":"B","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-065","date":"2027-03-08","type":"lecture","subject":"현대대수학","group":"B","start":6,"end":8,"note":"","done":false},{"id":"lecture-066","date":"2027-03-09","type":"lecture","subject":"현대대수학","group":"B","start":9,"end":10,"note":"","done":false},{"id":"assessment-067","date":"2027-03-10","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-068","date":"2027-03-11","type":"lecture","subject":"확률과 통계","group":"B","start":6,"end":8,"note":"","done":false},{"id":"lecture-069","date":"2027-03-12","type":"lecture","subject":"확률과 통계","group":"B","start":9,"end":10,"note":"","done":false},{"id":"assessment-070","date":"2027-03-13","type":"review","subject":"확률과 통계","group":"B","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-071","date":"2027-03-15","type":"lecture","subject":"위상수학","group":"B","start":6,"end":8,"note":"","done":false},{"id":"lecture-072","date":"2027-03-16","type":"lecture","subject":"위상수학","group":"B","start":9,"end":10,"note":"","done":false},{"id":"assessment-073","date":"2027-03-17","type":"review","subject":"위상수학","group":"B","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-074","date":"2027-03-18","type":"lecture","subject":"현대대수학","group":"B","start":11,"end":13,"note":"","done":false},{"id":"lecture-075","date":"2027-03-19","type":"lecture","subject":"현대대수학","group":"B","start":14,"end":15,"note":"","done":false},{"id":"assessment-076","date":"2027-03-20","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-077","date":"2027-03-22","type":"lecture","subject":"확률과 통계","group":"B","start":11,"end":13,"note":"","done":false},{"id":"lecture-078","date":"2027-03-23","type":"lecture","subject":"확률과 통계","group":"B","start":14,"end":15,"note":"","done":false},{"id":"assessment-079","date":"2027-03-24","type":"review","subject":"확률과 통계","group":"B","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-080","date":"2027-03-25","type":"lecture","subject":"위상수학","group":"B","start":11,"end":13,"note":"","done":false},{"id":"lecture-081","date":"2027-03-26","type":"lecture","subject":"위상수학","group":"B","start":14,"end":15,"note":"","done":false},{"id":"assessment-082","date":"2027-03-27","type":"review","subject":"위상수학","group":"B","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-083","date":"2027-03-29","type":"lecture","subject":"현대대수학","group":"B","start":16,"end":18,"note":"","done":false},{"id":"lecture-084","date":"2027-03-30","type":"lecture","subject":"현대대수학","group":"B","start":19,"end":20,"note":"","done":false},{"id":"assessment-085","date":"2027-03-31","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-086","date":"2027-04-01","type":"lecture","subject":"위상수학","group":"B","start":16,"end":18,"note":"","done":false},{"id":"lecture-087","date":"2027-04-02","type":"lecture","subject":"위상수학","group":"B","start":19,"end":20,"note":"","done":false},{"id":"assessment-088","date":"2027-04-03","type":"review","subject":"위상수학","group":"B","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-089","date":"2027-04-05","type":"lecture","subject":"현대대수학","group":"B","start":21,"end":23,"note":"","done":false},{"id":"lecture-090","date":"2027-04-06","type":"lecture","subject":"현대대수학","group":"B","start":24,"end":25,"note":"","done":false},{"id":"assessment-091","date":"2027-04-07","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"21~25강 · 과제 + 개념테스트","done":false},{"id":"lecture-092","date":"2027-04-08","type":"lecture","subject":"위상수학","group":"B","start":21,"end":23,"note":"","done":false},{"id":"lecture-093","date":"2027-04-09","type":"lecture","subject":"위상수학","group":"B","start":24,"end":25,"note":"","done":false},{"id":"assessment-094","date":"2027-04-10","type":"review","subject":"위상수학","group":"B","start":null,"end":null,"note":"21~25강 · 과제 + 개념테스트","done":false},{"id":"lecture-095","date":"2027-04-12","type":"lecture","subject":"현대대수학","group":"B","start":26,"end":28,"note":"","done":false},{"id":"lecture-096","date":"2027-04-13","type":"lecture","subject":"현대대수학","group":"B","start":29,"end":30,"note":"","done":false},{"id":"assessment-097","date":"2027-04-14","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"26~30강 · 과제 + 개념테스트","done":false},{"id":"lecture-098","date":"2027-04-15","type":"lecture","subject":"현대대수학","group":"B","start":31,"end":33,"note":"","done":false},{"id":"lecture-099","date":"2027-04-16","type":"lecture","subject":"현대대수학","group":"B","start":34,"end":35,"note":"","done":false},{"id":"assessment-100","date":"2027-04-17","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"31~35강 · 과제 + 개념테스트","done":false},{"id":"lecture-101","date":"2027-04-19","type":"lecture","subject":"현대대수학","group":"B","start":36,"end":38,"note":"","done":false},{"id":"lecture-102","date":"2027-04-20","type":"lecture","subject":"현대대수학","group":"B","start":39,"end":40,"note":"","done":false},{"id":"assessment-103","date":"2027-04-21","type":"review","subject":"현대대수학","group":"B","start":null,"end":null,"note":"36~40강 · 과제 + 개념테스트","done":false},{"id":"lecture-104","date":"2027-04-22","type":"lecture","subject":"복소해석학","group":"C","start":1,"end":3,"note":"","done":false},{"id":"lecture-105","date":"2027-04-23","type":"lecture","subject":"복소해석학","group":"C","start":4,"end":5,"note":"","done":false},{"id":"assessment-106","date":"2027-04-24","type":"review","subject":"복소해석학","group":"C","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-107","date":"2027-04-26","type":"lecture","subject":"미분기하학","group":"C","start":1,"end":3,"note":"","done":false},{"id":"lecture-108","date":"2027-04-27","type":"lecture","subject":"미분기하학","group":"C","start":4,"end":5,"note":"","done":false},{"id":"assessment-109","date":"2027-04-28","type":"review","subject":"미분기하학","group":"C","start":null,"end":null,"note":"1~5강 · 과제 + 개념테스트","done":false},{"id":"lecture-110","date":"2027-04-29","type":"lecture","subject":"복소해석학","group":"C","start":6,"end":8,"note":"","done":false},{"id":"lecture-111","date":"2027-04-30","type":"lecture","subject":"복소해석학","group":"C","start":9,"end":10,"note":"","done":false},{"id":"assessment-112","date":"2027-05-04","type":"review","subject":"복소해석학","group":"C","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-113","date":"2027-05-06","type":"lecture","subject":"미분기하학","group":"C","start":6,"end":8,"note":"","done":false},{"id":"lecture-114","date":"2027-05-07","type":"lecture","subject":"미분기하학","group":"C","start":9,"end":10,"note":"","done":false},{"id":"assessment-115","date":"2027-05-08","type":"review","subject":"미분기하학","group":"C","start":null,"end":null,"note":"6~10강 · 과제 + 개념테스트","done":false},{"id":"lecture-116","date":"2027-05-10","type":"lecture","subject":"복소해석학","group":"C","start":11,"end":13,"note":"","done":false},{"id":"lecture-117","date":"2027-05-11","type":"lecture","subject":"복소해석학","group":"C","start":14,"end":15,"note":"","done":false},{"id":"assessment-118","date":"2027-05-12","type":"review","subject":"복소해석학","group":"C","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-119","date":"2027-05-14","type":"lecture","subject":"미분기하학","group":"C","start":11,"end":13,"note":"","done":false},{"id":"lecture-120","date":"2027-05-15","type":"lecture","subject":"미분기하학","group":"C","start":14,"end":15,"note":"","done":false},{"id":"assessment-121","date":"2027-05-17","type":"review","subject":"미분기하학","group":"C","start":null,"end":null,"note":"11~15강 · 과제 + 개념테스트","done":false},{"id":"lecture-122","date":"2027-05-18","type":"lecture","subject":"복소해석학","group":"C","start":16,"end":18,"note":"","done":false},{"id":"lecture-123","date":"2027-05-19","type":"lecture","subject":"복소해석학","group":"C","start":19,"end":20,"note":"","done":false},{"id":"assessment-124","date":"2027-05-20","type":"review","subject":"복소해석학","group":"C","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-125","date":"2027-05-21","type":"lecture","subject":"미분기하학","group":"C","start":16,"end":18,"note":"","done":false},{"id":"lecture-126","date":"2027-05-22","type":"lecture","subject":"미분기하학","group":"C","start":19,"end":20,"note":"","done":false},{"id":"assessment-127","date":"2027-05-24","type":"review","subject":"미분기하학","group":"C","start":null,"end":null,"note":"16~20강 · 과제 + 개념테스트","done":false},{"id":"lecture-128","date":"2027-05-25","type":"lecture","subject":"복소해석학","group":"C","start":21,"end":22,"note":"","done":false},{"id":"lecture-129","date":"2027-05-26","type":"lecture","subject":"복소해석학","group":"C","start":23,"end":24,"note":"","done":false},{"id":"assessment-130","date":"2027-05-27","type":"review","subject":"복소해석학","group":"C","start":null,"end":null,"note":"21~24강 · 과제 + 개념테스트 (마지막 단원 점검)","done":false}];
+const HOLIDAYS = {"2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"설 대체공휴일","2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-03":"노동절 대체공휴일","2027-05-05":"어린이날","2027-05-13":"부처님오신날","2027-06-06":"현충일","2027-07-17":"제헌절","2027-07-19":"제헌절 대체공휴일","2027-08-15":"광복절","2027-08-16":"광복절 대체공휴일","2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"개천절 대체공휴일","2027-10-09":"한글날","2027-10-11":"한글날 대체공휴일","2027-12-25":"성탄절","2027-12-27":"성탄절 대체공휴일"};
+const COURSES = [{"name":"이산수학","total":15,"previous":14,"group":"A"},{"name":"선형대수학","total":20,"previous":3,"group":"A"},{"name":"해석학","total":37,"previous":0,"group":"A"},{"name":"정수론","total":15,"previous":0,"group":"A"},{"name":"미분적분학","total":12,"previous":0,"group":"A"},{"name":"현대대수학","total":40,"previous":0,"group":"B"},{"name":"확률과 통계","total":15,"previous":0,"group":"B"},{"name":"위상수학","total":25,"previous":0,"group":"B"},{"name":"복소해석학","total":24,"previous":0,"group":"C"},{"name":"미분기하학","total":20,"previous":0,"group":"C"}];
+const STORAGE_KEY = 'math-2027-3day-linear-first-dec18-v1';
+const COURSE_BY_NAME = Object.fromEntries(COURSES.map(c=>[c.name,c]));
+const GROUP_NUM = {A:0,B:1,C:2};
+const DOW=['일','월','화','수','목','금','토'];
+const clone=v=>JSON.parse(JSON.stringify(v));
+const pad=n=>String(n).padStart(2,'0');
+const dUTC=s=>new Date(s+'T12:00:00Z');
+const isoDate=d=>`${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
+const addDays=(s,n)=>{const d=dUTC(s);d.setUTCDate(d.getUTCDate()+n);return isoDate(d)};
+const monthKey=s=>s.slice(0,7);
+const fmtShort=s=>{const [y,m,d]=s.split('-');return `${+m}월 ${+d}일`};
+const fmtFull=s=>{const [y,m,d]=s.split('-');return `${y}년 ${+m}월 ${+d}일 (${DOW[dUTC(s).getUTCDay()]})`};
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+function initialState(){return {items:clone(DEFAULT_ITEMS),opts:{skipSunday:true,skipHoliday:true,allowed:[],off:[]}}}
+let state=initialState(),history=[],currentMonth='2026-12',selectedDate='2026-12-19',editingId=null,toastTimeout=null;
+try{let raw=localStorage.getItem(STORAGE_KEY);if(raw){let saved=JSON.parse(raw);if(Array.isArray(saved.items)&&saved.opts){state={items:saved.items,opts:{...initialState().opts,...saved.opts}}}}}catch(e){}
+const opt=()=>state.opts;
+function changed(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}catch(e){};renderAll();window.dispatchEvent(new Event('studyplanner:changed'))}
+function snapshot(){history.push(clone(state));if(history.length>60)history.shift()}
+function transaction(callback,msg){snapshot();try{callback();changed();if(msg)toast(msg)}catch(e){state=history.pop();console.error(e);toast('처리 중 문제가 발생했어.');renderAll()}}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');if(toastTimeout)clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('show'),2700)}
+function holiday(d){return HOLIDAYS[d]||''}
+function isOff(d){return opt().off.includes(d)}
+function isAllowed(d){return opt().allowed.includes(d)}
+function skipDay(d){return isOff(d)||(!isAllowed(d)&&((opt().skipSunday&&dUTC(d).getUTCDay()===0)||(opt().skipHoliday&&!!holiday(d))))}
+function nextStudyDay(d){let curr=addDays(d,1);for(let i=0;i<1500;i++){if(!skipDay(curr))return curr;curr=addDays(curr,1)}throw Error('다음 학습일을 찾지 못함')}
+function currentItems(d){return state.items.filter(i=>i.date===d).sort((a,b)=>(a.type==='lecture'?0:1)-(b.type==='lecture'?0:1))}
+function lectureName(it){return Number(it.start)===Number(it.end)?`${it.start}강(1)`:`${it.start}~${it.end}강(${it.end-it.start+1})`}
+function rangeAudit(){const detail=[];let duplication=0,missing=0,invalid=0,order=0,totalPlanned=0;
+for(const course of COURSES){let its=state.items.filter(t=>t.type==='lecture'&&t.subject===course.name).sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start);let count=new Map();let prior=0;for(const x of its){let a=Number(x.start),b=Number(x.end);if(!Number.isInteger(a)||!Number.isInteger(b)||a<1||b<a||b>course.total){invalid++;continue}totalPlanned+=b-a+1;if(prior&&a<prior)order++;prior=b;for(let k=a;k<=b;k++)count.set(k,(count.get(k)||0)+1)}let miss=0,dup=0;for(let k=course.previous+1;k<=course.total;k++){let n=count.get(k)||0;if(n===0)miss++;if(n>1)dup+=n-1}missing+=miss;duplication+=dup;detail.push({name:course.name,miss,dup,ok:!miss&&!dup,amount:course.total-course.previous})}
+return {duplication,missing,invalid,order,totalPlanned,detail}}
+function renderStats(){const checks=rangeAudit();const plan=state.items.filter(i=>i.type==='lecture');const countDone=plan.filter(i=>i.done).reduce((s,i)=>s+(Number(i.end)-Number(i.start)+1||0),0);const max=state.items.length?state.items.map(i=>i.date).sort().at(-1):'—';$('totalLecture').textContent='223강';$('plannedLecture').textContent=`${checks.totalPlanned}강`;$('completionCaption').textContent=`기존 완료 17강 · 추가 완료 ${countDone}강`;$('finishDate').textContent=max==='—'?'일정 없음':fmtShort(max);$('finishCaption').textContent=max==='—'?'':`${max.slice(0,4)}년 · 강의·과제·개념테스트 종료 기준`;
+const issues=checks.duplication+checks.missing+checks.invalid;const display=issues?`${issues}건 확인`:checks.order?'순서 확인':'정상';$('auditStat').textContent=display;$('auditStat').className='v '+(issues?'bad':checks.order?'warn':'ok');$('auditCaption').textContent=`중복 ${checks.duplication} · 누락 ${checks.missing} · 범위 오류 ${checks.invalid}`;
+$('auditDetails').innerHTML=checks.detail.map(c=>`<div style="display:flex;justify-content:space-between;padding:2px 0"><span>${esc(c.name)}</span><span class="${c.ok?'ok':'bad'}">${c.ok?'정상':`중복 ${c.dup} / 누락 ${c.miss}`}</span></div>`).join('')+(checks.order?`<p class="warn">날짜상 강의 번호 역순 ${checks.order}건</p>`:'');
+$('undoBtn').disabled=!history.length;
+}
+function taskHTML(item){const name=esc(item.subject||'기타');const title=item.type==='lecture'?`${name}`:item.type==='review'?name:esc(item.note||'메모');const sub=item.type==='lecture'?`<div class="t-range">${esc(lectureName(item))}</div>`:item.type==='review'?`<div class="t-range">${esc(item.note||'과제 + 개념테스트')}</div>`:'';const grp=['A','B','C'].includes(item.group)?'group-'+item.group:'';
+return `<div class="task ${grp} ${esc(item.type)} ${item.done?'is-done':''}" draggable="true" tabindex="0" role="button" aria-label="${esc(item.date+' '+item.subject+' '+(item.type==='lecture'?lectureName(item):item.note))}" data-task="${esc(item.id)}" title="드래그해서 날짜 이동 · 클릭해서 편집"><span class="handle" title="드래그 손잡이">≡</span><span class="t-main"><div class="t-title">${title}</div>${sub}</span></div>`}
+function renderCalendar(){const [yy,mm]=currentMonth.split('-').map(Number);$('monthLabel').textContent=`${yy}년 ${mm}월`;const first=new Date(Date.UTC(yy,mm-1,1));const start=first.getUTCDay();const total=new Date(Date.UTC(yy,mm,0)).getUTCDate();let html='';DOW.forEach((name,idx)=>html+=`<div class="weekname ${idx===0?'sun':idx===6?'sat':''}">${name}</div>`);
+const cells=Math.ceil((start+total)/7)*7;
+for(let n=0;n<cells;n++){let day=n-start+1;if(day<1||day>total){html+='<div class="date-cell outside" aria-hidden="true"></div>';continue}let date=`${yy}-${pad(mm)}-${pad(day)}`;let dayOfWeek=dUTC(date).getUTCDay();let events=currentItems(date);let holidayName=holiday(date);let off=isOff(date);let allowed=isAllowed(date);let info=holidayName?`<span class="holiday-name" title="${esc(holidayName)}">${esc(holidayName)}</span>`:'';
+if(off)info+='<span class="minibadge off">개인 휴무</span>';if(allowed&&(holidayName||dayOfWeek===0))info+='<span class="minibadge">수강 허용</span>';
+html+=`<div class="date-cell ${dayOfWeek===0?'sunday':''} ${dayOfWeek===6?'saturday':''} ${holidayName?'holiday':''} ${off?'customoff':''} ${selectedDate===date?'selected':''}" data-date="${date}" tabindex="0" role="button" aria-label="${date} 날짜 선택"><div class="day-head"><span class="day-no">${day}</span>${info}</div><div class="tasks">${events.map(taskHTML).join('')}</div></div>`
+}
+$('calendar').innerHTML=html;
+const monthPlan=state.items.filter(x=>x.type==='lecture'&&x.date.startsWith(currentMonth)).reduce((s,x)=>s+Number(x.end)-Number(x.start)+1,0);
+$('monthCount').textContent=`이번 달 강의 ${monthPlan}강 · 과제·개념테스트 ${state.items.filter(x=>x.date.startsWith(currentMonth)&&x.type==='review'&&!x.note.includes('(선택)')).length}일`;
+for(const c of document.querySelectorAll('.date-cell[data-date]')){c.addEventListener('click',e=>{if(e.target.closest('.task'))return;selectedDate=c.dataset.date;renderAll()});c.addEventListener('keydown',e=>{if(e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectedDate=c.dataset.date;renderAll()}});
+c.addEventListener('dragover',e=>{if(!DND.id)return;e.preventDefault();e.dataTransfer.dropEffect='move';c.classList.add('over')});c.addEventListener('dragleave',()=>c.classList.remove('over'));c.addEventListener('drop',e=>{e.preventDefault();c.classList.remove('over');if(DND.id)moveTask(DND.id,c.dataset.date);DND.id=null})}
+for(const card of document.querySelectorAll('.task[data-task]')){card.addEventListener('click',e=>{e.stopPropagation();let target=state.items.find(x=>x.id===card.dataset.task);if(target){selectedDate=target.date;renderAll();openEdit(target.id)}});card.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const target=state.items.find(x=>x.id===card.dataset.task);if(target)openEdit(target.id)}});card.addEventListener('dragstart',e=>{DND.id=card.dataset.task;DND.dragging=true;e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',DND.id)}catch(e){}});card.addEventListener('dragend',()=>{DND.id=null;DND.dragging=false;document.querySelectorAll('.date-cell.over').forEach(c=>c.classList.remove('over'))});let h=card.querySelector('.handle');h.addEventListener('pointerdown',e=>startTouchDrag(e,card.dataset.task))}
+}
+function renderSidebar(){let dt=selectedDate;let isHoliday=!!holiday(dt);let sunday=dUTC(dt).getUTCDay()===0;$('selectedLabel').textContent=fmtFull(dt);$('selectedMeta').textContent=[holiday(dt),isOff(dt)?'개인 휴무':'',isAllowed(dt)?'수강 가능 예외':''].filter(Boolean).join(' · ')||'일정 및 휴무 설정';let arr=currentItems(dt);$('selectedTasks').innerHTML=arr.length?arr.map(i=>`<div class="side-item"><strong>${esc(i.subject||'기타')} ${i.type==='lecture'?esc(lectureName(i)):''}</strong><div class="micro">${i.type==='lecture'?'강의':esc(i.note)}</div><div class="side-controls"><button class="mini" data-action="edit" data-id="${esc(i.id)}">수정</button><button class="mini" data-action="done" data-id="${esc(i.id)}">${i.done?'완료 해제':'완료 표시'}</button><button class="mini" data-action="delete" data-id="${esc(i.id)}">삭제</button></div></div>`).join(''):'<div class="smallnote">배치된 일정이 없어. 날짜를 선택하거나 일정 카드를 드래그해 넣을 수 있어.</div>';
+$('toggleOffBtn').textContent=isOff(dt)?'개인 휴무 해제':'이 날 개인 휴무 지정';$('toggleAllowedBtn').style.display=(isHoliday||sunday)?'block':'none';$('toggleAllowedBtn').textContent=isAllowed(dt)?'수강 허용 취소':'이 휴일에도 수강 허용';
+$('selectedTasks').querySelectorAll('button[data-action]').forEach(b=>b.addEventListener('click',()=>{let item=state.items.find(x=>x.id===b.dataset.id);if(!item)return;switch(b.dataset.action){case'edit':openEdit(item.id);break;case'done':transaction(()=>{item.done=!item.done},'완료 표시를 변경했어.');break;case'delete':if(confirm('이 일정을 삭제할까?'))transaction(()=>{state.items=state.items.filter(x=>x.id!==item.id)},'일정을 삭제했어.');break}}))}
+function renderAll(){$('skipSunday').checked=!!opt().skipSunday;$('skipHoliday').checked=!!opt().skipHoliday;renderCalendar();renderStats();renderSidebar();if($('editorPanel').classList.contains('hidden')===false&&editingId&&!state.items.find(x=>x.id===editingId))closeEditor()}
+function moveTask(id,date){const x=state.items.find(x=>x.id===id);if(!x||x.date===date)return;transaction(()=>{x.date=date;selectedDate=date;currentMonth=monthKey(date)},`${fmtShort(date)}로 이동했어.`)}
+function shiftFrom(from){const affected=state.items.filter(i=>i.date>=from&&!i.done);if(!affected.length){toast('이후 일정이 없어.');return}const days=[...new Set(affected.map(i=>i.date))].sort();let map={},last=null;for(const day of days){let target=nextStudyDay(day);if(last&&target<=last)target=nextStudyDay(last);map[day]=target;last=target}transaction(()=>{for(let i of affected)i.date=map[i.date];let next=map[from]||map[days[0]];selectedDate=next;currentMonth=monthKey(next)},`${days.length}개 학습일을 다음 학습일로 미뤘어.`)}
+function toggleDateInOption(which,d){transaction(()=>{const arr=opt()[which];if(arr.includes(d))opt()[which]=arr.filter(x=>x!==d);else opt()[which]=[...arr,d]},'선택 날짜 설정을 변경했어.')}
+function initEditor(){const sel=$('editSubject');sel.innerHTML=COURSES.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');$('editType').addEventListener('change',()=>{$('rangeBox').style.display=$('editType').value==='lecture'?'grid':'none'});$('saveEdit').addEventListener('click',saveEditor);$('cancelEdit').addEventListener('click',closeEditor)}
+function openEdit(id=null){editingId=id;let obj=id?state.items.find(i=>i.id===id):{date:selectedDate,type:'lecture',subject:'해석학',start:1,end:3,note:'',done:false};if(!obj)return;$('editorTitle').textContent=id?'일정 수정':'일정 추가';$('editDate').value=obj.date;$('editType').value=obj.type;$('editSubject').value=obj.subject;$('editStart').value=obj.start??1;$('editEnd').value=obj.end??1;$('editNote').value=obj.note??'';$('editDone').checked=!!obj.done;$('rangeBox').style.display=obj.type==='lecture'?'grid':'none';$('editorPanel').classList.remove('hidden');$('editorPanel').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function closeEditor(){editingId=null;$('editorPanel').classList.add('hidden')}
+function saveEditor(){let date=$('editDate').value,type=$('editType').value,subject=$('editSubject').value,start=Number($('editStart').value),end=Number($('editEnd').value),note=$('editNote').value.trim(),done=$('editDone').checked;if(!/^20\d\d-\d\d-\d\d$/.test(date)){alert('날짜를 확인해 줘.');return}if(type==='lecture'&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start)){alert('강의 번호를 확인해 줘.');return}transaction(()=>{if(editingId){let i=state.items.find(x=>x.id===editingId);Object.assign(i,{date,type,subject,group:COURSE_BY_NAME[subject]?.group||'A',start:type==='lecture'?start:null,end:type==='lecture'?end:null,note,done})}else{state.items.push({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,type,subject,group:COURSE_BY_NAME[subject]?.group||'A',start:type==='lecture'?start:null,end:type==='lecture'?end:null,note,done})}currentMonth=monthKey(date);selectedDate=date;closeEditor()},'일정을 저장했어.')}
+function newMonth(delta){let [y,m]=currentMonth.split('-').map(Number);let date=new Date(Date.UTC(y,m-1+delta,1));currentMonth=`${date.getUTCFullYear()}-${pad(date.getUTCMonth()+1)}`;renderAll()}
+function downloadFile(name,content,type){const b=new Blob([content],{type});const url=URL.createObjectURL(b);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)}
+function exportData(){const data={version:1,exportedAt:new Date().toISOString(),...clone(state)};downloadFile('math_lecture_3day_linear_first_backup.json',JSON.stringify(data,null,2),'application/json;charset=utf-8');toast('백업 파일을 저장했어.')}
+function importData(file){const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!Array.isArray(parsed.items)||!parsed.opts)throw Error('파일 형식이 달라');if(!parsed.items.every(x=>typeof x.date==='string'&&typeof x.id==='string'&&typeof x.type==='string'))throw Error('일정 데이터 오류');transaction(()=>{state={items:parsed.items,opts:{...initialState().opts,...parsed.opts}};selectedDate=state.items.map(x=>x.date).sort()[0]||'2026-12-07';currentMonth=monthKey(selectedDate);closeEditor()},'백업을 불러왔어.')}catch(e){alert('백업 파일을 불러올 수 없어: '+e.message)}};reader.readAsText(file)}
+function buildPrintPages(){let begin='2026-12',allDates=state.items.map(i=>i.date).sort();let end=allDates.length?monthKey(allDates.at(-1)):'2027-05';if(end<begin)end=begin;let [y,m]=begin.split('-').map(Number);const pages=[];for(let n=0;n<30;n++){let mk=`${y}-${pad(m)}`;if(mk>end)break;let d=new Date(Date.UTC(y,m-1,1));const start=d.getUTCDay(),days=new Date(Date.UTC(y,m,0)).getUTCDate();let grid=DOW.map((x,k)=>`<div class="print-hd">${x}</div>`).join('');let cells=Math.ceil((start+days)/7)*7;for(let i=0;i<cells;i++){let day=i-start+1;if(day<1||day>days){grid+='<div class="print-day blank"></div>';continue}let daystr=`${mk}-${pad(day)}`;let tasks=currentItems(daystr);grid+=`<div class="print-day ${holiday(daystr)?'holiday':''}"><div class="print-num ${dUTC(daystr).getUTCDay()===0?'sun':dUTC(daystr).getUTCDay()===6?'sat':''}">${day} <span style="font-size:8px;color:#b36c6c">${esc(holiday(daystr))}</span></div>${tasks.map(t=>`<div class="print-event">${esc(t.type==='lecture'?t.subject+' '+lectureName(t):(t.note||t.subject))}</div>`).join('')}</div>`}let count=state.items.filter(i=>i.type==='lecture'&&i.date.startsWith(mk)).reduce((s,i)=>s+Number(i.end)-Number(i.start)+1,0);pages.push(`<section class="print-month"><div class="print-title"><span>${y}년 ${m}월 전공수학 계획표</span><span class="print-total">${pages.length+1} / 월별 계획표</span></div><div class="print-grid">${grid}</div><div class="print-footer"><span>이번 달 강의 ${count}강</span><span>편집 가능한 일정에서 인쇄</span></div></section>`);m++;if(m>12){m=1;y++}}$('printPages').innerHTML=pages.join('')}
+const DND={id:null,dragging:false,touch:null};
+function startTouchDrag(e,id){if(e.pointerType==='mouse')return; e.preventDefault();e.stopPropagation();const c=e.currentTarget.closest('.task');const rect=c.getBoundingClientRect();const ghost=c.cloneNode(true);ghost.classList.add('ghost');ghost.style.width=rect.width+'px';ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px';document.body.append(ghost);DND.touch={id,ghost,origin:e.currentTarget,x:e.clientX,y:e.clientY,target:null};try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){} e.currentTarget.addEventListener('pointermove',touchMove);e.currentTarget.addEventListener('pointerup',touchEnd,{once:true});e.currentTarget.addEventListener('pointercancel',touchEnd,{once:true})}
+function touchMove(e){const x=DND.touch;if(!x)return; x.ghost.style.left=e.clientX+'px';x.ghost.style.top=e.clientY+'px';if(x.target)x.target.classList.remove('over');x.target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.date-cell[data-date]')||null;if(x.target)x.target.classList.add('over')}
+function touchEnd(e){const x=DND.touch;if(!x)return;e.currentTarget.removeEventListener('pointermove',touchMove);if(x.target)x.target.classList.remove('over');x.ghost.remove();DND.touch=null;if(x.target)moveTask(x.id,x.target.dataset.date)}
+$('prevMonth').addEventListener('click',()=>newMonth(-1));$('nextMonth').addEventListener('click',()=>newMonth(1));$('todayBtn').addEventListener('click',()=>{const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;currentMonth=monthKey(today);selectedDate=today;renderAll()});$('newTaskBtn').addEventListener('click',()=>openEdit());$('shiftFromBtn').addEventListener('click',()=>shiftFrom(selectedDate));$('shiftAllBtn').addEventListener('click',()=>{let earliest=state.items.map(x=>x.date).sort()[0];if(earliest)shiftFrom(earliest)});$('toggleOffBtn').addEventListener('click',()=>toggleDateInOption('off',selectedDate));$('toggleAllowedBtn').addEventListener('click',()=>toggleDateInOption('allowed',selectedDate));$('skipSunday').addEventListener('change',e=>transaction(()=>{opt().skipSunday=e.target.checked},'일요일 이동 기준을 변경했어.'));$('skipHoliday').addEventListener('change',e=>transaction(()=>{opt().skipHoliday=e.target.checked},'공휴일 이동 기준을 변경했어.'));$('undoBtn').addEventListener('click',()=>{if(!history.length)return;state=history.pop();changed();toast('마지막 변경을 되돌렸어.')});$('resetBtn').addEventListener('click',()=>{if(!confirm('모든 수정 내역을 지우고 최초 계획으로 되돌릴까? 먼저 백업 파일을 저장하는 걸 권장해.'))return;transaction(()=>{state=initialState();currentMonth='2026-12';selectedDate='2026-12-19';closeEditor()},'원본 계획으로 복원했어.')});$('exportBtn').addEventListener('click',exportData);$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value=''});$('printBtn').addEventListener('click',()=>{buildPrintPages();window.print()});window.addEventListener('beforeprint',buildPrintPages);window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('undoBtn').click()}});
+initEditor();$('skipSunday').checked=!!opt().skipSunday;$('skipHoliday').checked=!!opt().skipHoliday;renderAll();
+// Firebase 모듈과 기존 달력 사이의 안전한 연결점
+window.studyPlannerBridge = {
+  read: () => clone(state),
+  load: incoming => {
+    if (!incoming || !Array.isArray(incoming.items) || !incoming.opts) throw Error('계획표 데이터 형식 오류');
+    state = {items: clone(incoming.items), opts: {...initialState().opts, ...clone(incoming.opts)}};
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+    renderAll();
+  }
+};
+</script>
+
+<!-- Firebase 설정값 4곳만 변경하면 되는 클라우드 동기화 모듈 -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js';
+import { getFirestore, doc, getDocFromServer, setDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js';
+
+// ===== 여기의 4가지 값만 Firebase 콘솔에서 복사하여 붙여 넣으세요. =====
+const firebaseConfig = {
+    apiKey: "AIzaSyDKxx5Tc5sEoFaLtutnLJ8IgCW2p8WD_VI",
+    authDomain: "math2028.firebaseapp.com",
+    projectId: "math2028",
+    storageBucket: "math2028.firebasestorage.app",
+    messagingSenderId: "620073050835",
+    appId: "1:620073050835:web:125a56cd665fb2d6bfea26"
+  };
+// ==================================================================
+
+const byId = id => document.getElementById(id);
+const status = text => { byId('cloudStatus').textContent = text; };
+const form = byId('cloudLoginForm');
+const logoutBtn = byId('cloudLogout');
+let dbRef = null, stopListening = null, pending = false, writing = false, timer = null, activeUser = null, session = 0;
+
+const configured = ['apiKey','authDomain','projectId','appId'].every(k =>
+  typeof firebaseConfig[k] === 'string' && firebaseConfig[k] && !firebaseConfig[k].startsWith('여기에_')
+);
+if (!configured) {
+  status('Firebase 설정 전: 이 기기에서만 저장됩니다. 아래 설정값 4개를 입력해 주세요.');
+  form.hidden = true;
+} else {
+  try {
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    status('로그인하면 PC와 휴대전화가 동기화됩니다.');
+
+    async function upload() {
+      if (!dbRef || writing || !pending) return;
+      writing = true;
+      pending = false;
+      try {
+        await setDoc(dbRef, {...window.studyPlannerBridge.read(), updatedAt: serverTimestamp()});
+        status('클라우드 저장 완료 · ' + (activeUser?.email || ''));
+      } catch (e) {
+        console.error('Firestore 저장 오류', e);
+        pending = true;
+        status('클라우드 저장 실패: ' + (e.code || e.message));
+      } finally {
+        writing = false;
+        if (pending && dbRef) {clearTimeout(timer);timer = setTimeout(upload, 1600);}
+      }
+    }
+    window.addEventListener('studyplanner:changed', () => {
+      if (!dbRef) return; // 미로그인 상태의 수정은 로컬에만 저장
+      pending = true;
+      status('변경 내용을 클라우드에 저장하는 중…');
+      clearTimeout(timer);
+      timer = setTimeout(upload, 700);
+    });
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = byId('cloudEmail').value.trim();
+      const pass = byId('cloudPassword').value;
+      if (!email || !pass) return;
+      try {
+        status('로그인 중…');
+        await signInWithEmailAndPassword(auth, email, pass);
+        byId('cloudPassword').value = '';
+      } catch (err) {
+        status('로그인 실패: ' + (err.code || err.message));
+      }
+    });
+    logoutBtn.addEventListener('click', () => signOut(auth).catch(e=>status('로그아웃 실패: '+e.message)));
+
+    onAuthStateChanged(auth, async user => {
+      const mine = ++session;
+      clearTimeout(timer);
+      if (stopListening) {stopListening();stopListening=null;}
+      dbRef=null;pending=false;writing=false;
+      activeUser=user;
+      form.hidden=!!user;
+      logoutBtn.hidden=!user;
+      if (!user) { status('로그인하지 않음 · 현재 기기에서만 저장 중'); return; }
+      status('클라우드 자료 확인 중… ' + user.email);
+      const ref = doc(db, 'users', user.uid, 'calendars', 'main');
+      try {
+        const first = await getDocFromServer(ref);
+        if (mine !== session) return;
+        if (first.exists()) {
+          const obj = first.data();
+          if (!Array.isArray(obj.items) || !obj.opts) throw Error('클라우드 데이터 형식이 맞지 않습니다');
+          // 기존 클라우드가 있다면 클라우드 데이터를 우선 사용합니다.
+          window.studyPlannerBridge.load({items:obj.items, opts:obj.opts});
+          status('클라우드 불러오기 완료 · ' + user.email);
+        } else {
+          // 최초 로그인: 현재 브라우저에서 사용하던 계획표를 업로드합니다.
+          await setDoc(ref, {...window.studyPlannerBridge.read(), updatedAt:serverTimestamp()});
+          if (mine !== session) return;
+          status('첫 클라우드 백업 완료 · ' + user.email);
+        }
+        dbRef=ref;
+        stopListening=onSnapshot(ref, snap=>{
+          if(!snap.exists() || snap.metadata.hasPendingWrites || pending || writing) return;
+          const obj=snap.data();
+          if (!Array.isArray(obj.items) || !obj.opts) return;
+          const next={items:obj.items,opts:obj.opts};
+          const current=window.studyPlannerBridge.read();
+          if (JSON.stringify(next)!==JSON.stringify(current)) {
+            window.studyPlannerBridge.load(next);
+            status('다른 기기의 변경 사항 반영 완료 · ' + user.email);
+          }
+        }, err=>status('동기화 오류: ' + (err.code||err.message)));
+      } catch(e) {
+        console.error(e);
+        status('클라우드 연결 실패: ' + (e.code || e.message));
+      }
+    });
+  } catch (e) {
+    status('Firebase 초기화 실패: ' + e.message);
+  }
+}
+</script>
+</body>
+</html>
