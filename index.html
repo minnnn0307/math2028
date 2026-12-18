@@ -90,8 +90,8 @@
 </style>
 </head>
 <body>
-<div class="cloudbar" id="cloudBar" aria-label="클라우드 동기화">
-  <div class="cloudcopy"><strong>클라우드 동기화</strong><span id="cloudStatus" role="status">설정 확인 중</span></div>
+<div class="cloudbar" id="cloudBar" aria-label="user.email">
+  <div class="cloudcopy"><strong>user.email</strong><span id="cloudStatus" role="status">설정 확인 중</span></div>
   <form id="cloudLoginForm" autocomplete="on" class="cloudlogin">
     <input id="cloudEmail" type="email" autocomplete="username" placeholder="Firebase 로그인 이메일" required aria-label="로그인 이메일">
     <input id="cloudPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required aria-label="로그인 비밀번호">
@@ -371,7 +371,7 @@ if (!configured) {
           const current=window.studyPlannerBridge.read();
           if (JSON.stringify(next)!==JSON.stringify(current)) {
             window.studyPlannerBridge.load(next);
-            status('다른 기기의 변경 사항 반영 완료 · ' + user.email);
+            status('동기화됨 · ' + user.email);
           }
         }, err=>status('동기화 오류: ' + (err.code||err.message)));
       } catch(e) {
