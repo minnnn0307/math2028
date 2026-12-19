@@ -134,3 +134,15 @@ body.dark{--thumb:#64748b}
 #loginError{font-size:14px;margin-top:10px}
 dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 @media(max-width:740px){.tools .cloud span{display:inline}}
+.accessRow{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--line);cursor:pointer;margin:8px 0}
+.accessRow:has(:checked){border-color:var(--blue);background:var(--light)}
+.accessRow input{margin:0;flex:none}.accessRow b{color:var(--ink);font-size:16px}
+.accessRow small{display:block;line-height:1.4;margin-top:4px}
+#accessForm p{margin:12px 0;font-size:14px}#accessForm textarea{font:13px monospace;margin:10px 0}
+#accessForm a{color:var(--blue);font-size:14px}.shareBox .flex{margin-top:8px}
+.guest .row .check,.guest .group .pill{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.guest .row .title{padding:5px 0;user-select:text}
+.guest .eventCheck{display:inline-flex}.guest .reader{color:var(--blue);background:var(--light);padding:7px 10px;border-radius:12px}
+.closedView main{display:block;max-width:560px;margin-top:10vh}.closedView aside{display:none}.closedView article{min-height:auto}
+.locked{text-align:center;padding:32px 0}.locked>svg{width:42px;height:42px;color:var(--blue);margin-bottom:18px}.locked p{margin:12px auto 24px}
+@media(max-width:740px){.guest .tab{grid-column:auto}.guest:not(.closedView) nav{grid-template-columns:repeat(6,minmax(0,1fr))}.guest:not(.closedView) .brand{grid-column:span 3}.guest:not(.closedView) .tools{grid-column:4/7}.guest:not(.closedView) .tab{grid-column:span 2}.reader{font-size:12px}}
