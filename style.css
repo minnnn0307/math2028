@@ -146,3 +146,31 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 .closedView main{display:block;max-width:560px;margin-top:10vh}.closedView aside{display:none}.closedView article{min-height:auto}
 .locked{text-align:center;padding:32px 0}.locked>svg{width:42px;height:42px;color:var(--blue);margin-bottom:18px}.locked p{margin:12px auto 24px}
 @media(max-width:740px){.guest .tab{grid-column:auto}.guest:not(.closedView) nav{grid-template-columns:repeat(6,minmax(0,1fr))}.guest:not(.closedView) .brand{grid-column:span 3}.guest:not(.closedView) .tools{grid-column:4/7}.guest:not(.closedView) .tab{grid-column:span 2}.reader{font-size:12px}}
+#accessForm .accessRow{display:grid;grid-template-columns:17px minmax(0,1fr);gap:12px;padding:12px 14px;margin:7px 0;align-items:center}
+#accessForm .accessRow input[type=radio]{appearance:auto;accent-color:var(--blue);width:17px;height:17px;min-width:17px;margin:0;padding:0}
+.accessRow span{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.accessRow b{font-size:15px}.accessRow small{font-size:14px;margin-top:3px}
+.commentPage main{display:block;max-width:840px}.commentPage aside{display:none}
+.commentPage article{min-height:360px}
+.threadHint{margin:12px 0 20px}
+#threadCount{font-size:18px;color:var(--blue)}
+.comment{border-top:1px solid var(--line);padding:21px 0}
+.commentMeta{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere}
+.commentMeta small{display:block;font-size:13px;margin-top:4px}
+.avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--light);color:var(--blue);font-weight:700}
+.comment p{margin:12px 0 0 47px;white-space:pre-wrap;overflow-wrap:anywhere}
+#commentPass{margin-bottom:8px}#commentError{font-size:14px;margin-top:10px}
+@media(min-width:741px) and (max-width:1060px){nav{gap:7px}.brand{margin-right:4px;max-width:185px}.tab{padding-inline:6px}.tools{gap:3px}.cloud span{display:none}}
+@media(min-width:741px) and (max-width:845px){.tab svg{display:none}}
+@media(max-width:740px){
+ body nav,body.guest:not(.closedView) nav{grid-template-columns:repeat(10,minmax(0,1fr))}
+ body nav .brand,body.guest:not(.closedView) .brand{grid-column:span 5}
+ body nav .tools,body.guest:not(.closedView) .tools{grid-column:6/11}
+ body nav .tab{grid-column:span 2}
+ body.guest nav,body.guest:not(.closedView) nav{grid-template-columns:repeat(8,minmax(0,1fr))}
+ body.guest nav .brand,body.guest:not(.closedView) .brand{grid-column:span 4}
+ body.guest nav .tools,body.guest:not(.closedView) .tools{grid-column:5/9}
+ body.guest nav .tab,body.guest:not(.closedView) .tab{grid-column:span 2}
+ .comment p{margin-left:0}
+}
+@media(max-width:480px){nav .tab svg{display:none}nav .tab{font-size:14px;padding:3px}.commentMeta{gap:4px}.commentMeta button{padding-inline:4px}}
