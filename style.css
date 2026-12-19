@@ -131,3 +131,6 @@ body.dark{--thumb:#64748b}
 .brand span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media(max-width:740px){.brand{max-width:95%}}
 @media(max-width:440px){dialog[open]{--inset:18px}}
+#loginError{font-size:14px;margin-top:10px}
+dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
+@media(max-width:740px){.tools .cloud span{display:inline}}
