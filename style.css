@@ -175,9 +175,14 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 }
 @media(max-width:480px){nav .tab svg{display:none}nav .tab{font-size:14px;padding:3px}.commentMeta{gap:4px}.commentMeta button{padding-inline:4px}}
 @media(max-width:740px){main>.art{display:block;max-width:280px;margin:12px auto 24px}}
-.day{position:relative;display:grid;place-items:center;background:none}
-.day::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ring);pointer-events:none}
-.day span{position:relative;width:calc(100% - 8px);height:calc(100% - 8px)}
+.day{position:relative;display:grid;place-items:center;background:transparent;box-shadow:none;width:min(90%,43px);height:auto;aspect-ratio:1/1;border-radius:50%;padding:0;isolation:isolate}
+.day::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ring);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));pointer-events:none}
+.day span{position:relative;width:100%;height:100%;margin:auto;border-radius:50%;display:grid;place-items:center;background:transparent}
+.day.chosen{background:#3976fc;box-shadow:none}
+.day.chosen::before{display:none}
+.day.chosen span{background:transparent;color:#fff}
+.day:hover span,.day.chosen:hover span{background:transparent;color:inherit}
+.day.chosen:hover span{color:#fff}
 .monthTitle{padding:0;border:0;background:transparent;color:var(--ink);font-size:21px;font-weight:700;letter-spacing:-.04em}
 .monthTitle:hover{background:var(--light);filter:none}
 .calTools h2 .monthTitle{font-size:inherit}
@@ -196,15 +201,23 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 .searchModal{height:min(430px,60dvh)}
 .searchModal>form{display:flex;flex-direction:column;gap:6px}
 .searchResults{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
-.row.dragging{opacity:.55;background:var(--light);border:1px solid var(--blue);border-radius:9px;pointer-events:none}
+.row.dragging{opacity:.96;background:var(--card);border:1px solid var(--blue);border-radius:9px;box-shadow:0 10px 28px #16203324;pointer-events:none;transition:none}
+.rowPlaceholder{min-height:0;border-radius:8px;background:color-mix(in srgb,var(--blue) 8%,transparent);border:1px dashed color-mix(in srgb,var(--blue) 48%,transparent);box-sizing:border-box}
+.calendarSelectRow{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.calendarSelectRow label{margin-top:8px}
+.popupChoices{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .row.dropBefore{box-shadow:inset 0 2px var(--blue)}
 .row.dropAfter{box-shadow:inset 0 -2px var(--blue)}
 @media(max-width:740px){
  aside .monthTitle{font-size:19px}
  .eventCheck{display:none}
- .eventLine{gap:0}
+ .eventLine{gap:0;background:transparent;border:1px solid var(--event);border-radius:5px;box-sizing:border-box;margin-bottom:3px}
  .event{padding:3px 1px;font-size:12px}
- .event span{-webkit-line-clamp:3}
+ .event{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:32px;line-height:1.15}
+ .event span{-webkit-line-clamp:unset}
+ .eventSubject,.eventDetail{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .eventSubject{font-weight:700}
+ .eventDetail{font-size:11px;opacity:.92}
  .dateCell{min-height:102px}
  .datePickDay{width:min(36px,100%)}
 }
