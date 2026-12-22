@@ -244,3 +244,13 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 .prefGroup summary{font-size:14px;font-weight:600}
 .prefGroup details .prefSwitch:first-of-type{margin-top:7px}
 @media(max-width:390px){.settingsSection{padding:12px}.settingsLinks{grid-template-columns:1fr}.settingsDataActions{gap:5px}.settingsDataActions button{font-size:14px}}
+.cloud .syncDot{display:block!important;width:10px;height:10px;border-radius:50%;background:#d74b54;box-shadow:0 0 0 3px color-mix(in srgb,#d74b54 14%,transparent);flex:none}
+.cloud .syncDot.synced{background:#20a368;box-shadow:0 0 0 3px color-mix(in srgb,#20a368 14%,transparent)}
+.cloud .syncDot.saving{background:#e89a28;box-shadow:0 0 0 3px color-mix(in srgb,#e89a28 16%,transparent)}
+.cloud .syncDot.syncError{background:#d74b54;box-shadow:0 0 0 3px color-mix(in srgb,#d74b54 14%,transparent)}
+.syncStatus{width:34px;height:36px;padding:0;gap:5px}.syncStatus svg{width:19px;height:19px}
+.dDayBadge{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;max-width:125px;padding:5px 9px;border-left:1px solid var(--line);line-height:1.15;color:var(--blue);font-size:13px;font-weight:700}
+.dDayTitle{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:12px;font-weight:600}
+.dDayCount{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dateActionsInfo{color:var(--sub)}
+@media(max-width:740px){.dDayBadge{grid-column:span 2;justify-self:start;gap:1px;max-width:100%;padding:4px 7px;border-left:0;font-size:12px}.dDayTitle{font-size:12px}.syncStatus{width:30px;height:32px}}
