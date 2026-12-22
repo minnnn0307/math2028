@@ -226,3 +226,21 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 .restButton{font-size:12px;padding:5px 9px}.restButton.active{color:#6c58c8;background:#f2efff;border-color:#d9d0ff}.dark .restButton.active{color:#c1b4ff;background:#302b48;border-color:#4b416c}.day.restDate:not(.chosen)::after{content:'휴';position:absolute;bottom:-3px;right:1px;font-size:8px;font-weight:700;color:#7861c9}.dateNo.restDate{outline:1px dashed #8a79ca;outline-offset:-3px;border-radius:50%}.fadePast .day.past:not(.chosen){opacity:.38}.fadePast .dateCell.past .dateNo{opacity:.42}.fadePast .dateCell.past .eventLine{opacity:.42}.fadePast article .row.pastTask{opacity:.48}
 .restMonthHead{display:flex;align-items:center;justify-content:space-between;margin:15px 0 8px}.restMonthHead b{font-size:18px}.restMonthHead button{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;font-size:24px}.restCalendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;margin-bottom:16px}.restCalendarGrid .weekday{padding:5px 0;font-size:13px}.restDayPick{width:100%;aspect-ratio:1;border:1px solid transparent;border-radius:50%;padding:0;font-size:14px}.restDayPick.selected{background:#7861c9;color:#fff}.restDayPick.now{box-shadow:inset 0 0 0 1px var(--blue)}.restDayPick:hover{background:var(--light);color:var(--blue)}.restDayPick.selected:hover{background:#6d55bf;color:#fff}
 .pullButton{color:#3975fc;background:var(--light);font-size:12px;padding:5px 9px}.pullButton svg{width:16px;height:16px}.datebar .pullButton{flex:none}
+
+/* Settings are grouped by purpose to make the long form easier to scan. */
+.settingsSections{display:grid;gap:14px}
+.settingsSection{border:1px solid var(--line);border-radius:16px;padding:15px;background:var(--card)}
+.settingsSection>h3{font-size:15px;margin:0 0 10px}
+.settingsLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.settingsLinks .option{min-height:48px;margin:0;padding:9px 10px;font-size:14px;gap:7px}
+.settingsDataActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.settingsDataActions button{background:var(--bg);padding:10px 8px;min-width:0}
+.settingsSection>.settingsSections{gap:9px}
+.prefGroup{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--bg)}
+.prefGroup h4{font-size:14px;margin:0 0 7px;color:var(--ink)}
+.prefGroup>.sub{font-size:13px;margin:0 0 6px}
+.prefGroup .option{margin:8px 0 0}
+.prefGroup details{margin:12px 0 0}
+.prefGroup summary{font-size:14px;font-weight:600}
+.prefGroup details .prefSwitch:first-of-type{margin-top:7px}
+@media(max-width:390px){.settingsSection{padding:12px}.settingsLinks{grid-template-columns:1fr}.settingsDataActions{gap:5px}.settingsDataActions button{font-size:14px}}
