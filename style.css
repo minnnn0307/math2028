@@ -221,3 +221,5 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
  .dateCell{min-height:102px}
  .datePickDay{width:min(36px,100%)}
 }
+.dateTitle{padding:0;border:0;background:transparent;font-size:clamp(18px,2.1vw,24px);font-weight:750;letter-spacing:-.04em}.dateTitle:hover{background:transparent;color:var(--blue);filter:none}.holidayTag{font-size:12px;color:#d75d65;background:#fff0f1;border-radius:999px;padding:4px 8px;white-space:nowrap}.dark .holidayTag{background:#482a34;color:#ff9da7}.day.holiday:not(.chosen) span,.dateNo.holiday{color:#e26068}.restDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0 18px}.restDays label{margin:0;border:1px solid var(--line);border-radius:9px;padding:7px 3px;text-align:center;font-size:13px;white-space:nowrap}.restDays input{margin:0 2px 0 0}.dateNo.holiday{font-weight:750}
+@media(max-width:740px){.datebar{gap:4px}.dateTitle{font-size:17px}.datebar .holidayTag{font-size:10px;padding:3px 6px}.article .row .title,article section[data-cat] .row .title{touch-action:none}}
