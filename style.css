@@ -255,3 +255,27 @@ dialog form:has(#loginError) .primary:disabled{opacity:.65;cursor:wait}
 .dDayBadge.ddayOnly .dDayCount{font-size:15px}
 .dateActionsInfo{color:var(--sub)}
 @media(max-width:740px){.dDayBadge{grid-column:span 2;justify-self:start;gap:1px;max-width:100%;padding:4px 7px;border-left:0;font-size:12px}.dDayBadge.ddayOnly .dDayCount{font-size:14px}.dDayTitle{font-size:12px}.syncStatus{width:30px;height:32px}}
+.mobileDday{display:none}
+@media(max-width:740px){
+ body nav,body.guest nav{grid-template-columns:repeat(12,minmax(0,1fr));align-items:center}
+ body nav .brand,body.guest nav .brand{grid-column:1/8;max-width:100%;min-width:0;margin:0;gap:5px}
+ body nav .brand>span:first-of-type{flex:1;max-width:110px}
+ body nav .tools,body.guest nav .tools{grid-column:8/13;grid-row:1;justify-self:end;min-width:0}
+ body nav .tab,body.guest nav .tab{grid-column:span 2}
+ body nav .dDayBadge:not(.mobileDday){display:none}
+ body nav .brand .mobileDday{display:flex;flex:none;grid-column:auto;align-items:center;min-width:0;max-width:72px;padding:0 0 0 5px;border-left:1px solid var(--line);font-size:12px}
+ body nav .brand .mobileDday .dDayTitle{max-width:65px;font-size:11px}
+ body nav .brand .mobileDday.ddayOnly .dDayCount{font-size:14px}
+}
+body.loadingView{--ink:#202736;--card:#fff;--bg:#fff;--line:transparent;color-scheme:light;background:#fff!important;color:#202736}
+body.loadingView header{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff;border:0}
+body.loadingView nav{display:flex;align-items:center;justify-content:center;width:auto;max-width:none;height:auto;padding:0;gap:12px}
+body.loadingView nav>:not(.brand){display:none!important}
+body.loadingView .brand{margin:0;max-width:90vw;font-size:26px}
+body.loadingView .brand svg{width:46px;height:46px}
+body.loadingView .brand .mobileDday,body.loadingView main,body.loadingView footer{display:none!important}
+@keyframes haruLogoFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes haruLogoFadeOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-3px)}}
+body.loadingView.loadingFade .brand{animation:haruLogoFadeIn .45s ease both}
+body.loadingView.loadingFade.loadingLeaving .brand{animation:haruLogoFadeOut .26s ease both}
+@media(prefers-reduced-motion:reduce){body.loadingView.loadingFade .brand{animation-duration:.01ms}}
