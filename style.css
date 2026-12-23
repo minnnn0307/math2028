@@ -310,32 +310,34 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
 .heat button.heat-high small{color:inherit}
 .dark .heat button.heat-high{background:#2858bd;color:#fff}
 .brandPending .brand>span:first-of-type{visibility:hidden}
-.loadingView .statusDock{display:none}
-.statusDock{position:fixed;right:max(18px,calc((100vw - 1180px)/2 + 18px));bottom:18px;z-index:8;display:flex;justify-content:flex-end;pointer-events:none}
-.statusPill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 4px 16px #263f6c12;font-size:14px;font-weight:650;color:var(--ink);pointer-events:auto}
+.brandGroup{display:contents}
+.mobileHeaderDday,.mobileStatus{display:none}
+.desktopStatus{display:flex;align-items:center;flex:none}
+.statusPill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:650;color:var(--ink);white-space:nowrap}
 button.statusPill:hover{background:var(--card);filter:brightness(.97)}
-.statusDot{width:10px;height:10px;border-radius:50%;background:#a2aaba;flex:none}
+.statusDot{width:9px;height:9px;border-radius:50%;background:#a2aaba;flex:none}
 .status-lecture .statusDot{background:#e34d55}.status-study .statusDot{background:#ed9828}.status-rest .statusDot{background:#27a66a}
 .status-empty{color:var(--sub)}
 .statusChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
 .statusChoice{min-height:58px;gap:8px;border:1px solid var(--line);background:var(--bg);font-weight:650}
 .statusChoice.selected{border-color:var(--blue);background:var(--light)}
-@media(max-width:740px){.statusDock{position:relative;right:auto;bottom:auto;max-width:1180px;margin:-2px auto 6px;padding:0 12px}.statusPill{min-height:32px;padding:5px 11px;font-size:13px}.statusChoices{gap:6px}.statusChoice{min-height:52px;padding:7px 5px}}
-/* Keep the status picker inside the planner on desktop and beside the D-day on mobile. */
-article{position:relative}
-body nav{position:relative}
-.statusDock{position:absolute;right:18px;bottom:18px;left:auto;top:auto;margin:0;padding:0;max-width:none}
+body.loadingView nav>:not(.brandGroup){display:none!important}
+body.loadingView nav .brandGroup{display:flex}
+body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingView .desktopStatus{display:none!important}
 @media(max-width:740px){
- .statusDock{position:absolute;right:auto;bottom:auto;margin:0;padding:0;max-width:none}
- .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}
- .statusDot{width:8px;height:8px}
+ body nav .brandGroup,body.guest nav .brandGroup{display:flex;grid-column:1/9;align-items:center;gap:4px;min-width:0;max-width:100%}
+ body nav .brandGroup .brand,body.guest nav .brandGroup .brand{display:flex;flex:0 1 auto;grid-column:auto;min-width:0;max-width:100%;margin:0;gap:3px;font-size:19px}
+ body nav .brandGroup .brand svg{width:27px;height:27px}
+ body nav .brandGroup .brand>span:first-of-type{flex:0 1 auto;min-width:0;max-width:clamp(44px,18vw,72px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ body nav .tools,body.guest nav .tools{grid-column:9/13;grid-row:1;justify-self:end;min-width:0}
+ .mobileHeaderDday,.mobileStatus{display:flex;align-items:center;flex:none;min-width:0}
+ .mobileHeaderDday .mobileDday{display:flex;flex:none;align-items:center;justify-content:center;min-width:0;max-width:76px;padding:0 0 0 5px;border-left:1px solid var(--line);font-size:11px}
+ .mobileHeaderDday .dDayTitle{max-width:60px;font-size:10px}
+ .mobileHeaderDday .ddayOnly .dDayCount{font-size:13px}
+ .mobileStatus .statusPill{min-height:27px;padding:3px 5px;gap:3px;border:0;background:transparent;font-size:11px}
+ .mobileStatus .statusDot{width:8px;height:8px}
+ .desktopStatus{display:none}
+ body.loadingView nav{margin:calc(33.333vh - 24px) auto 0}
+ body.loadingView .brand{font-size:22px}
+ body.loadingView .brand svg{width:40px;height:40px}
 }
-/* The dock stays under body so rebuilding the header cannot detach it. */
-.statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
-@media(max-width:740px){.statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}.statusDot{width:8px;height:8px}}
-/* Position the body-level status dock from its ID; this element has no class. */
-body.loadingView #statusDock{display:none}
-#statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
-@media(max-width:740px){#statusDock .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}#statusDock .statusDot{width:8px;height:8px}}
-/* Track the header in document coordinates so the dock scrolls with D-day. */
-#statusDock{position:absolute}
