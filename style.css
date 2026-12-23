@@ -337,3 +337,5 @@ body nav{position:relative}
 body.loadingView #statusDock{display:none}
 #statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
 @media(max-width:740px){#statusDock .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}#statusDock .statusDot{width:8px;height:8px}}
+/* Track the header in document coordinates so the dock scrolls with D-day. */
+#statusDock{position:absolute}
