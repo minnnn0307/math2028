@@ -330,3 +330,6 @@ body nav{position:relative}
  .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}
  .statusDot{width:8px;height:8px}
 }
+/* The dock stays under body so rebuilding the header cannot detach it. */
+.statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
+@media(max-width:740px){.statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}.statusDot{width:8px;height:8px}}
