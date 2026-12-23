@@ -321,3 +321,19 @@ button.statusPill:hover{background:var(--card);filter:brightness(.97)}
 .statusChoice{min-height:58px;gap:8px;border:1px solid var(--line);background:var(--bg);font-weight:650}
 .statusChoice.selected{border-color:var(--blue);background:var(--light)}
 @media(max-width:740px){.statusDock{position:relative;right:auto;bottom:auto;max-width:1180px;margin:-2px auto 6px;padding:0 12px}.statusPill{min-height:32px;padding:5px 11px;font-size:13px}.statusChoices{gap:6px}.statusChoice{min-height:52px;padding:7px 5px}}
+/* Keep the status picker inside the planner on desktop and beside the D-day on mobile. */
+article{position:relative}
+body nav{position:relative}
+.statusDock{position:absolute;right:18px;bottom:18px;left:auto;top:auto;margin:0;padding:0;max-width:none}
+@media(max-width:740px){
+ .statusDock{position:absolute;right:auto;bottom:auto;margin:0;padding:0;max-width:none}
+ .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}
+ .statusDot{width:8px;height:8px}
+}
+/* The dock stays under body so rebuilding the header cannot detach it. */
+.statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
+@media(max-width:740px){.statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}.statusDot{width:8px;height:8px}}
+/* Position the body-level status dock from its ID; this element has no class. */
+body.loadingView #statusDock{display:none}
+#statusDock{position:fixed;right:auto;bottom:auto;left:0;top:0;z-index:30;display:flex;justify-content:flex-start;pointer-events:none;max-width:calc(100vw - 12px);margin:0;padding:0}
+@media(max-width:740px){#statusDock .statusPill{min-height:28px;padding:4px 7px;gap:5px;font-size:12px}#statusDock .statusDot{width:8px;height:8px}}
