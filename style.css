@@ -279,3 +279,18 @@ body.loadingView .brand .mobileDday,body.loadingView main,body.loadingView foote
 body.loadingView.loadingFade .brand{animation:haruLogoFadeIn .45s ease both}
 body.loadingView.loadingFade.loadingLeaving .brand{animation:haruLogoFadeOut .26s ease both}
 @media(prefers-reduced-motion:reduce){body.loadingView.loadingFade .brand{animation-duration:.01ms}}
+/* Keep the planner wordmark crisp and give the mobile D-day room to breathe. */
+.brand{font-weight:620;letter-spacing:-.035em}
+body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
+@media(max-width:740px){
+ body nav .brand,body.guest nav .brand{grid-column:1/9}
+ body nav .tools,body.guest nav .tools{grid-column:9/13}
+ body nav .brand{font-size:19px}
+ body nav .brand .mobileDday{max-width:84px;padding-right:3px}
+ body nav .brand .mobileDday .dDayTitle{max-width:76px}
+ body nav .brand .mobileDday .dDayCount{padding-right:1px}
+ body.loadingView header{align-items:flex-start}
+ body.loadingView nav{margin:calc(33.333vh - 24px) auto 0}
+ body.loadingView .brand{font-size:22px}
+ body.loadingView .brand svg{width:40px;height:40px}
+}
