@@ -274,3 +274,8 @@ body.loadingView nav>:not(.brand){display:none!important}
 body.loadingView .brand{margin:0;max-width:90vw;font-size:26px}
 body.loadingView .brand svg{width:46px;height:46px}
 body.loadingView .brand .mobileDday,body.loadingView main,body.loadingView footer{display:none!important}
+@keyframes haruLogoFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes haruLogoFadeOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-3px)}}
+body.loadingView.loadingFade .brand{animation:haruLogoFadeIn .45s ease both}
+body.loadingView.loadingFade.loadingLeaving .brand{animation:haruLogoFadeOut .26s ease both}
+@media(prefers-reduced-motion:reduce){body.loadingView.loadingFade .brand{animation-duration:.01ms}}
