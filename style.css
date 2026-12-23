@@ -294,3 +294,11 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
  body.loadingView .brand{font-size:22px}
  body.loadingView .brand svg{width:40px;height:40px}
 }
+@media(max-width:740px){
+ .datebar{flex-wrap:nowrap;gap:3px;min-width:0}
+ .datebar .dateTitle{flex:0 1 auto;min-width:0;font-size:clamp(15px,4.1vw,17px);white-space:nowrap}
+ .datebar .restButton{flex:none;padding:5px 5px;gap:0}
+ .datebar .restButton svg{display:none}
+ .datebar .icon{flex:none;padding:0 3px}
+ .datebar .holidayTag{min-width:0;overflow:hidden;text-overflow:ellipsis}
+}
