@@ -310,3 +310,14 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
 .heat button.heat-high small{color:inherit}
 .dark .heat button.heat-high{background:#2858bd;color:#fff}
 .brandPending .brand>span:first-of-type{visibility:hidden}
+.loadingView .statusDock{display:none}
+.statusDock{position:fixed;right:max(18px,calc((100vw - 1180px)/2 + 18px));bottom:18px;z-index:8;display:flex;justify-content:flex-end;pointer-events:none}
+.statusPill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 4px 16px #263f6c12;font-size:14px;font-weight:650;color:var(--ink);pointer-events:auto}
+button.statusPill:hover{background:var(--card);filter:brightness(.97)}
+.statusDot{width:10px;height:10px;border-radius:50%;background:#a2aaba;flex:none}
+.status-lecture .statusDot{background:#e34d55}.status-study .statusDot{background:#ed9828}.status-rest .statusDot{background:#27a66a}
+.status-empty{color:var(--sub)}
+.statusChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.statusChoice{min-height:58px;gap:8px;border:1px solid var(--line);background:var(--bg);font-weight:650}
+.statusChoice.selected{border-color:var(--blue);background:var(--light)}
+@media(max-width:740px){.statusDock{position:relative;right:auto;bottom:auto;max-width:1180px;margin:-2px auto 6px;padding:0 12px}.statusPill{min-height:32px;padding:5px 11px;font-size:13px}.statusChoices{gap:6px}.statusChoice{min-height:52px;padding:7px 5px}}
