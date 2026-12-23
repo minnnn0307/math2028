@@ -309,3 +309,4 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
 .heat button.heat-high{background:#2860d7;color:#fff}
 .heat button.heat-high small{color:inherit}
 .dark .heat button.heat-high{background:#2858bd;color:#fff}
+.brandPending .brand>span:first-of-type{visibility:hidden}
