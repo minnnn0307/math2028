@@ -302,3 +302,10 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
  .datebar .icon{flex:none;padding:0 3px}
  .datebar .holidayTag{min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
+.heat button.heat-low{background:var(--bg);color:var(--ink)}
+.heat button.heat-low small{color:var(--blue)}
+.heat button.heat-mid{background:color-mix(in srgb,var(--blue) 18%,var(--bg));color:var(--ink)}
+.heat button.heat-mid small{color:var(--blue)}
+.heat button.heat-high{background:#2860d7;color:#fff}
+.heat button.heat-high small{color:inherit}
+.dark .heat button.heat-high{background:#2858bd;color:#fff}
