@@ -294,6 +294,10 @@ body.loadingView .brand{font-weight:620;letter-spacing:-.035em}
  body.loadingView .brand{font-size:22px}
  body.loadingView .brand svg{width:40px;height:40px}
 }
+.journalActions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.journalActions .sub{min-width:0;font-size:14px}
+.journalActions .primary{flex:none}
+@media(max-width:390px){.journalActions{gap:8px}.journalActions .sub{font-size:13px}}
 @media(max-width:740px){
  .datebar{flex-wrap:nowrap;gap:3px;min-width:0}
  .datebar .dateTitle{flex:0 1 auto;min-width:0;font-size:clamp(15px,4.1vw,17px);white-space:nowrap}
