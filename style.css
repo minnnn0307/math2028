@@ -428,3 +428,10 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
  body nav .brandGroup .brand>span:first-of-type{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
  body nav .brandGroup .brand{flex:0 1 auto}
 }
+
+.tabOrderList{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.tabOrderRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 8px 5px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:15px}
+.tabOrderActions{display:flex;gap:4px}
+.tabOrderArrow{width:32px;height:30px;padding:0;border:1px solid var(--line);font-size:17px}
+.tabOrderArrow:disabled{opacity:.3;cursor:default}
+.tabOrderReset{margin-top:4px}
