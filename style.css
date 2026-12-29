@@ -416,3 +416,15 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
 .gradeTooltip[hidden]{display:none}
 .gradeTooltipTitle{color:var(--sub);font-size:12px;margin-bottom:3px}
 .gradeTooltipRow{font-weight:700}
+
+/* Give the planner title the space available in the header. */
+@media(min-width:741px){
+ body nav{gap:clamp(5px,1.1vw,16px)}
+ body nav .brand{min-width:0;max-width:none;margin-right:4px;flex:0 1 auto}
+ body nav .brand>span:first-of-type{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ body nav .tab,body nav .desktopStatus,body nav .tools,body nav .dDayBadge{flex:none}
+}
+@media(max-width:740px){
+ body nav .brandGroup .brand>span:first-of-type{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+ body nav .brandGroup .brand{flex:0 1 auto}
+}
