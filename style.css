@@ -408,3 +408,11 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
  .gradeChoice{font-size:13px;padding:5px 7px}
  .gradeRecordInfo{flex-basis:100%}
 }
+
+.gradePlot{position:relative}
+.gradePoint{cursor:crosshair;outline:none}
+.gradePoint.isActive,.gradePoint:focus-visible{stroke:currentColor;stroke-width:3;filter:drop-shadow(0 0 2px currentColor)}
+.gradeTooltip{position:absolute;z-index:2;pointer-events:none;max-width:min(250px,100%);padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);box-shadow:0 3px 14px #17233b26;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.gradeTooltip[hidden]{display:none}
+.gradeTooltipTitle{color:var(--sub);font-size:12px;margin-bottom:3px}
+.gradeTooltipRow{font-weight:700}
