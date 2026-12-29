@@ -388,3 +388,23 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
  body nav .tab svg{display:none}
  .gradeHeading .primary{padding:9px 10px;font-size:14px}
 }
+
+.gradeHeading{align-items:center}
+.gradeTotal{color:#7753c4}
+.dark .gradeTotal{color:#c4a7ff}
+.gradeControls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.gradeSeriesChoices{display:flex;gap:5px;flex-wrap:wrap}
+.gradeChoice{border:1px solid var(--line);padding:6px 9px;font-size:14px;font-weight:650;gap:4px}
+.gradeChoice[aria-pressed="false"]{color:var(--sub);opacity:.75}
+.gradeChoice[aria-pressed="true"]{background:var(--bg);border-color:currentColor}
+.gradeChoice span{font-size:11px}
+.gradeStepLabel{display:flex;align-items:center;gap:6px;margin:0;color:var(--sub);font-size:13px;white-space:nowrap}
+.gradeStepLabel select{width:auto;padding:6px 24px 6px 8px;font-size:14px;border:1px solid var(--line);border-radius:8px}
+.gradeScores{width:9em;flex:none;align-items:flex-start}
+.gradeScores>span{display:grid;grid-template-columns:3.5em 1fr;gap:2px;text-align:left;width:100%}
+.gradeScores b{font-weight:600;text-align:left;font-variant-numeric:tabular-nums}
+@media(max-width:480px){
+ .gradeScores{width:8em;font-size:13px}
+ .gradeChoice{font-size:13px;padding:5px 7px}
+ .gradeRecordInfo{flex-basis:100%}
+}
