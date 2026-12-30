@@ -435,3 +435,28 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
 .tabOrderArrow{width:32px;height:30px;padding:0;border:1px solid var(--line);font-size:17px}
 .tabOrderArrow:disabled{opacity:.3;cursor:default}
 .tabOrderReset{margin-top:4px}
+
+.statsPager{touch-action:pan-y}
+.statsPagerNav,.lectureHeading,.lectureGroup,.lectureRow,.lectureActions,.reviewPreviewRow{display:flex;align-items:center;gap:10px}
+.statsPagerNav{margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.statsPagerNav small{margin-left:auto;color:var(--sub)}
+.statsTab{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid var(--line);border-radius:9px}
+.statsTab.active{color:#3975fc;background:#3975fc15;border-color:#3975fc80}
+.lectureHeading{justify-content:space-between}
+.lectureHeading h2{margin:0}
+.lectureHeading b{color:#3975fc;white-space:nowrap}
+.lectureTotal{margin-top:12px}
+.lectureCard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}
+.lectureGroup{width:100%;padding:0 0 8px;text-align:left;background:transparent;border:0;color:inherit}
+.lectureGroup span:first-of-type{margin-left:auto;color:var(--sub);font-size:.85em}
+.lectureWeek{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.lectureWeek h4{margin:5px 0;color:var(--sub)}
+.lectureRow{min-height:38px;border-bottom:1px solid var(--line)}
+.lectureRow:last-child{border-bottom:0}
+.lectureRow small{margin-left:auto;color:var(--sub)}
+.lectureCheck{display:grid;place-items:center;width:23px;height:23px;flex:none;padding:2px;border:2px solid #3975fc;border-radius:6px;background:transparent;color:white}
+.lectureCheck.checked{background:#3975fc}
+.lectureCheck svg{width:16px;height:16px}
+.lectureActions{flex-wrap:wrap;margin:8px 0 14px}
+.reviewPreview{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}
+.reviewPreviewRow{justify-content:space-between;padding:5px 0}
