@@ -448,7 +448,14 @@ body.loadingView .mobileHeaderDday,body.loadingView .mobileStatus,body.loadingVi
 .lectureTotal{margin-top:12px}
 .lectureCard{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--card)}
 .lectureGroup{width:100%;padding:0 0 8px;text-align:left;background:transparent;border:0;color:inherit}
-.lectureGroup span:first-of-type{margin-left:auto;color:var(--sub);font-size:.85em}
+.lectureGroup .lectureRatio{margin-left:auto;color:var(--sub);font-size:.85em;white-space:nowrap}
+.lecturePercent,.lectureOverall b{color:#3975fc;font-variant-numeric:tabular-nums}
+.lectureOverall{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lectureOverall span{color:var(--sub);font-size:.85em}
+.lectureHeading{flex-wrap:wrap}
+.lectureGroup b{margin-right:auto;text-align:left}
+.lectureGroup .lectureRatio{margin-left:0}
+@media(max-width:420px){.lectureGroup,.lectureOverall{gap:6px}.lectureGroup .lectureRatio,.lectureOverall span{font-size:.8em}}
 .lectureWeek{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
 .lectureWeek h4{margin:5px 0;color:var(--sub)}
 .lectureRow{min-height:38px;border-bottom:1px solid var(--line)}
